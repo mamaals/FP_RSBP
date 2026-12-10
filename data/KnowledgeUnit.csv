@@ -1,0 +1,75 @@
+graph_key,id,name
+KnowledgeUnit:AI-Agents,AI-Agents,Agents and Cognitive Systems
+KnowledgeUnit:AI-KRR,AI-KRR,Fundamental Knowledge Representation and Reasoning
+KnowledgeUnit:AI-LRR,AI-LRR,Logical Representation and Reasoning
+KnowledgeUnit:AI-ML,AI-ML,Machine Learning
+KnowledgeUnit:AI-Search,AI-Search,Search
+KnowledgeUnit:AI-Vision,AI-Vision,Perception and Computer Vision
+KnowledgeUnit:AL-Complexity,AL-Complexity,Complexity
+KnowledgeUnit:AL-Foundational,AL-Foundational,Foundational Data Structures and Algorithms
+KnowledgeUnit:AL-Models,AL-Models,Computational Models and Formal Languages
+KnowledgeUnit:AL-Strategies,AL-Strategies,Algorithmic Strategies
+KnowledgeUnit:AR-Assembly,AR-Assembly,Assembly Level Machine Organization
+KnowledgeUnit:AR-Logic,AR-Logic,Digital Logic and Digital Systems
+KnowledgeUnit:AR-Memory,AR-Memory,Memory Hierarchy
+KnowledgeUnit:AR-Quantum,AR-Quantum,Quantum Architectures
+KnowledgeUnit:DM-Analytics,DM-Analytics,Data Analytics
+KnowledgeUnit:DM-Distributed,DM-Distributed,Distributed Databases/Cloud Computing
+KnowledgeUnit:DM-Internals,DM-Internals,DBMS Internals
+KnowledgeUnit:DM-Modeling,DM-Modeling,Data Modeling
+KnowledgeUnit:DM-NoSQL,DM-NoSQL,NoSQL Systems
+KnowledgeUnit:DM-Processing,DM-Processing,Query Processing
+KnowledgeUnit:DM-Querying,DM-Querying,Query Construction
+KnowledgeUnit:DM-Relational,DM-Relational,Relational Databases
+KnowledgeUnit:FPL-OOP,FPL-OOP,Object-Oriented Programming
+KnowledgeUnit:FPL-Parallel,FPL-Parallel,Parallel and Distributed Computing
+KnowledgeUnit:GIT-Animation,GIT-Animation,Computer Animation
+KnowledgeUnit:GIT-Fundamentals,GIT-Fundamentals,Fundamental Concepts
+KnowledgeUnit:GIT-Image,GIT-Image,Image Processing
+KnowledgeUnit:GIT-Immersion,GIT-Immersion,Immersion
+KnowledgeUnit:GIT-Interaction,GIT-Interaction,Interaction
+KnowledgeUnit:GIT-Rendering,GIT-Rendering,Applied Rendering and Techniques
+KnowledgeUnit:GIT-Shading,GIT-Shading,Shading and Advanced Rendering
+KnowledgeUnit:HCI-Design,HCI-Design,System Design
+KnowledgeUnit:HCI-Evaluation,HCI-Evaluation,Evaluating the Design
+KnowledgeUnit:HCI-User,HCI-User,Understanding the User: Individual goals and interactions with others
+KnowledgeUnit:MSF-Calculus,MSF-Calculus,Calculus
+KnowledgeUnit:MSF-Discrete,MSF-Discrete,Discrete Mathematics
+KnowledgeUnit:MSF-Linear,MSF-Linear,Linear Algebra
+KnowledgeUnit:MSF-Probability,MSF-Probability,Probability
+KnowledgeUnit:MSF-Statistics,MSF-Statistics,Statistics
+KnowledgeUnit:NC-Applications,NC-Applications,Networked Applications
+KnowledgeUnit:NC-Emerging,NC-Emerging,Emerging Topics
+KnowledgeUnit:NC-Reliability,NC-Reliability,Reliability Support
+KnowledgeUnit:NC-Routing,NC-Routing,Routing and Forwarding
+KnowledgeUnit:NC-Security,NC-Security,Network Security
+KnowledgeUnit:NC-SingleHop,NC-SingleHop,Single Hop Communication
+KnowledgeUnit:OS-Concurrency,OS-Concurrency,Concurrency
+KnowledgeUnit:OS-Files,OS-Files,File Systems API and Implementation
+KnowledgeUnit:OS-Memory,OS-Memory,Memory Management
+KnowledgeUnit:OS-Process,OS-Process,Process Model
+KnowledgeUnit:OS-Scheduling,OS-Scheduling,Scheduling
+KnowledgeUnit:OS-Virtualization,OS-Virtualization,Virtualization
+KnowledgeUnit:PDC-Algorithms,PDC-Algorithms,Algorithms
+KnowledgeUnit:PDC-Communication,PDC-Communication,Communication
+KnowledgeUnit:PDC-Evaluation,PDC-Evaluation,Evaluation
+KnowledgeUnit:PDC-Programs,PDC-Programs,Programs
+KnowledgeUnit:SDF-Fundamentals,SDF-Fundamentals,Fundamental Programming Concepts and Practices
+KnowledgeUnit:SE,SE,Software Engineering
+KnowledgeUnit:SE-Design,SE-Design,Software Design
+KnowledgeUnit:SE-Requirements,SE-Requirements,Product Requirements
+KnowledgeUnit:SE-Tools,SE-Tools,Tools and Environments
+KnowledgeUnit:SE-Validation,SE-Validation,Software Verification and Validation
+KnowledgeUnit:SEC-Coding,SEC-Coding,Secure Coding
+KnowledgeUnit:SEC-Crypto,SEC-Crypto,Cryptography
+KnowledgeUnit:SEC-Forensics,SEC-Forensics,Digital Forensics
+KnowledgeUnit:SEC-Foundations,SEC-Foundations,Foundational Security
+KnowledgeUnit:SEC-Governance,SEC-Governance,Security Governance
+KnowledgeUnit:SEP-Context,SEP-Context,Social Context
+KnowledgeUnit:SEP-IP,SEP-IP,Intellectual Property
+KnowledgeUnit:SF-Foundations,SF-Foundations,Basic Concepts
+KnowledgeUnit:SF-Overview,SF-Overview,Overview of Computer Systems
+KnowledgeUnit:SPD-Embedded,SPD-Embedded,Embedded Platforms
+KnowledgeUnit:SPD-Game,SPD-Game,Game Platforms
+KnowledgeUnit:SPD-Mobile,SPD-Mobile,Mobile Platforms
+KnowledgeUnit:SPD-Web,SPD-Web,Web Platforms

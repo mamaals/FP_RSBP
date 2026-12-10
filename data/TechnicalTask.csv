@@ -1,0 +1,280 @@
+graph_key,id,name,id_status,has_performs
+TechnicalTask:T001,T001,2D and 3D Modeling,source,True
+TechnicalTask:T002,T002,2D and 3D Prototyping,source,True
+TechnicalTask:T003,T003,3D and 4D Geospatial Analysis,source,True
+TechnicalTask:T004,T004,Access Control,source,True
+TechnicalTask:T005,T005,Access Control Configuration,source,True
+TechnicalTask:T006,T006,Algorithm Development,source,True
+TechnicalTask:T007,T007,Algorithm Implementation,source,True
+TechnicalTask:T008,T008,Alternative Solution Evaluation,source,True
+TechnicalTask:T009,T009,Analytical Method Development,source,True
+TechnicalTask:T010,T010,Analytical Programming,source,True
+TechnicalTask:T011,T011,Animated Object Simulation,source,True
+TechnicalTask:T012,T012,Anomaly Detection,source,True
+TechnicalTask:T013,T013,Application Development,source,True
+TechnicalTask:T014,T014,Application Troubleshooting,source,True
+TechnicalTask:FULL_T_86036780b1a4,FULL_T_86036780b1a4,Automated Data Parsing,local_provisional,True
+TechnicalTask:FULL_T_a8d24711a445,FULL_T_a8d24711a445,Automated Testing,local_provisional,True
+TechnicalTask:T017,T017,Autonomous System Design,source,True
+TechnicalTask:T018,T018,Batch Data Processing,source,True
+TechnicalTask:T019,T019,Blockchain Performance Testing,source,True
+TechnicalTask:FULL_T_c122853c8b71,FULL_T_c122853c8b71,Blockchain Security Testing,local_provisional,True
+TechnicalTask:T021,T021,Blockchain System Design,source,True
+TechnicalTask:T022,T022,Blockchain Threat Assessment,source,True
+TechnicalTask:FULL_T_21ad2bc3f252,FULL_T_21ad2bc3f252,Business Data Aggregation,local_provisional,True
+TechnicalTask:FULL_T_9ae2d743b91c,FULL_T_9ae2d743b91c,Business Intelligence System Development,local_provisional,True
+TechnicalTask:T025,T025,Client-Server Application Development,source,True
+TechnicalTask:T026,T026,Code Debugging,source,True
+TechnicalTask:T027,T027,Color Manipulation,source,True
+TechnicalTask:FULL_T_0b19fa915ed5,FULL_T_0b19fa915ed5,Competitor Analysis,local_provisional,True
+TechnicalTask:T029,T029,Computational Model Solving,source,True
+TechnicalTask:FULL_T_e9dbb46d3ad8,FULL_T_e9dbb46d3ad8,Computational Problem Solving,local_provisional,True
+TechnicalTask:T030,T030,Computational Robotics,source,True
+TechnicalTask:FULL_T_0931646ca125,FULL_T_0931646ca125,Computational Technology Development,local_provisional,True
+TechnicalTask:T032,T032,Computer Animation,source,True
+TechnicalTask:T033,T033,Computer Graphics Design,source,True
+TechnicalTask:T034,T034,Computer Vision,source,True
+TechnicalTask:T035,T035,Control Flow Modeling,source,True
+TechnicalTask:T036,T036,Coordinate Geometry,source,True
+TechnicalTask:T037,T037,Cross-Browser Testing,source,True
+TechnicalTask:T038,T038,Cryptographic Protocol Design,source,True
+TechnicalTask:T039,T039,Cryptographic Protocol Verification,source,True
+TechnicalTask:FULL_T_2ab6a65dc6f2,FULL_T_2ab6a65dc6f2,Dashboard Development,local_provisional,True
+TechnicalTask:T041,T041,Data Access Optimization,source,True
+TechnicalTask:T042,T042,Data Analysis,source,True
+TechnicalTask:T043,T043,Data Backup and Recovery,source,True
+TechnicalTask:T044,T044,Data Decryption,source,True
+TechnicalTask:T045,T045,Data Encryption,source,True
+TechnicalTask:FULL_T_c84def42496a,FULL_T_c84def42496a,Data Extraction,local_provisional,True
+TechnicalTask:FULL_T_e1d694cb0883,FULL_T_e1d694cb0883,Data Integration,local_provisional,True
+TechnicalTask:FULL_T_53c23d2499c9,FULL_T_53c23d2499c9,Data Loading,local_provisional,True
+TechnicalTask:FULL_T_94da583caf92,FULL_T_94da583caf92,Data Manipulation,local_provisional,True
+TechnicalTask:FULL_T_e535cfe6eb5f,FULL_T_e535cfe6eb5f,Data Mapping,local_provisional,True
+TechnicalTask:T051,T051,Data Modeling,source,True
+TechnicalTask:T052,T052,Data Partitioning,source,True
+TechnicalTask:T053,T053,Data Preprocessing,source,True
+TechnicalTask:T054,T054,Data Protection,source,True
+TechnicalTask:T055,T055,Data Quality Monitoring,source,True
+TechnicalTask:T056,T056,Data Quality Validation,source,True
+TechnicalTask:FULL_T_5a4eb7696722,FULL_T_5a4eb7696722,Data Recovery,local_provisional,True
+TechnicalTask:T058,T058,Data Repository Design,source,True
+TechnicalTask:T059,T059,Data Storage and Retrieval,source,True
+TechnicalTask:T060,T060,Data Transformation,source,True
+TechnicalTask:T061,T061,Data Validation,source,True
+TechnicalTask:FULL_T_c34a18d76a7e,FULL_T_c34a18d76a7e,Data Visualization,local_provisional,True
+TechnicalTask:FULL_T_fd92f9fc2374,FULL_T_fd92f9fc2374,Data Warehouse Design,local_provisional,True
+TechnicalTask:FULL_T_e44781ba1f17,FULL_T_e44781ba1f17,Data Warehouse Structuring,local_provisional,True
+TechnicalTask:T064,T064,Data Warehouse Testing,source,True
+TechnicalTask:T065,T065,Database Access Control,source,True
+TechnicalTask:T066,T066,Database Architecture Design,source,True
+TechnicalTask:T067,T067,Database Backup and Recovery,source,True
+TechnicalTask:T068,T068,Database Clustering,source,True
+TechnicalTask:T069,T069,Database Debugging,source,True
+TechnicalTask:T070,T070,Database Development,source,True
+TechnicalTask:T071,T071,Database Indexing,source,True
+TechnicalTask:FULL_T_080b9c836c59,FULL_T_080b9c836c59,Database Integration,local_provisional,True
+TechnicalTask:T073,T073,Database Modification,source,True
+TechnicalTask:T074,T074,Database Parameter Optimization,source,True
+TechnicalTask:T075,T075,Database Performance Evaluation,source,True
+TechnicalTask:T076,T076,Database Performance Improvement,source,True
+TechnicalTask:T077,T077,Database Performance Monitoring,source,True
+TechnicalTask:T078,T078,Database Query Development,source,True
+TechnicalTask:T079,T079,Database Scalability Design,source,True
+TechnicalTask:T080,T080,Database Schema Design,source,True
+TechnicalTask:T081,T081,Database Security Implementation,source,True
+TechnicalTask:T082,T082,Database Testing,source,True
+TechnicalTask:T083,T083,Digital Evidence Duplication,source,True
+TechnicalTask:T084,T084,Digital Evidence Preservation,source,True
+TechnicalTask:T085,T085,Digital Forensic Investigation,source,True
+TechnicalTask:T086,T086,Digital Image Analysis,source,True
+TechnicalTask:FULL_T_080724daf472,FULL_T_080724daf472,Directory Tree Organization,local_provisional,True
+TechnicalTask:T088,T088,Distributed Software Deployment,source,True
+TechnicalTask:T089,T089,Distributed System Architecture,source,True
+TechnicalTask:T090,T090,Entity Relationship Modeling,source,True
+TechnicalTask:T091,T091,Environmental Modeling,source,True
+TechnicalTask:T092,T092,Experimental Design,source,True
+TechnicalTask:T093,T093,Experimental Modeling,source,True
+TechnicalTask:T094,T094,Exploratory Data Analysis,source,True
+TechnicalTask:T095,T095,Failure Handler Implementation,source,True
+TechnicalTask:T096,T096,Feature Selection,source,True
+TechnicalTask:FULL_T_fc46e37df6ba,FULL_T_fc46e37df6ba,File Signature Analysis,local_provisional,True
+TechnicalTask:FULL_T_57d8e19e9f97,FULL_T_57d8e19e9f97,File System Forensics,local_provisional,True
+TechnicalTask:T099,T099,Firewall Configuration,source,True
+TechnicalTask:T100,T100,Firewall Development,source,True
+TechnicalTask:T101,T101,Firewall Implementation,source,True
+TechnicalTask:T102,T102,GIS Application Development,source,True
+TechnicalTask:T103,T103,GIS Database Management,source,True
+TechnicalTask:T104,T104,Game Mechanics Design,source,True
+TechnicalTask:T105,T105,Gameplay Balancing,source,True
+TechnicalTask:FULL_T_e33e8f8272b1,FULL_T_e33e8f8272b1,Gameplay Flow Modeling,local_provisional,True
+TechnicalTask:T106,T106,Gameplay Prototyping,source,True
+TechnicalTask:FULL_T_4572533f8482,FULL_T_4572533f8482,Gameplay Testing,local_provisional,True
+TechnicalTask:FULL_T_f7612562472b,FULL_T_f7612562472b,Geographic Data Visualization,local_provisional,True
+TechnicalTask:T109,T109,Geospatial Data Integration,source,True
+TechnicalTask:T110,T110,Geospatial Data Modeling,source,True
+TechnicalTask:T111,T111,Geospatial Data Validation,source,True
+TechnicalTask:T112,T112,Geospatial Database Development,source,False
+TechnicalTask:FULL_T_e9fc544c6005,FULL_T_e9fc544c6005,Geospatial Visualization,local_provisional,True
+TechnicalTask:T114,T114,HTTP Server Configuration,source,True
+TechnicalTask:T115,T115,Human-Computer Interaction,source,True
+TechnicalTask:FULL_T_56df84911473,FULL_T_56df84911473,Image Data Formatting,local_provisional,True
+TechnicalTask:FULL_T_bf12b06ddd68,FULL_T_bf12b06ddd68,Image Digitization,local_provisional,True
+TechnicalTask:T116,T116,Image Distortion Correction,source,True
+TechnicalTask:T117,T117,Image Rescaling,source,True
+TechnicalTask:T118,T118,Interface Design,source,True
+TechnicalTask:T119,T119,Interface Prototyping,source,True
+TechnicalTask:FULL_T_c2c42cf87701,FULL_T_c2c42cf87701,Intrusion Detection,local_provisional,True
+TechnicalTask:FULL_T_c4aa9aaa1a25,FULL_T_c4aa9aaa1a25,Intrusion Monitoring,local_provisional,True
+TechnicalTask:T121,T121,Large-Scale Data Processing,source,True
+TechnicalTask:T122,T122,Lighting Manipulation,source,True
+TechnicalTask:T123,T123,Load Balancing,source,True
+TechnicalTask:FULL_T_d475fb72165f,FULL_T_d475fb72165f,Log Analysis,local_provisional,True
+TechnicalTask:FULL_T_821854e422ea,FULL_T_821854e422ea,Logical Analysis,local_provisional,True
+TechnicalTask:T126,T126,Logical Database Design,source,True
+TechnicalTask:T127,T127,Logical Network Design,source,True
+TechnicalTask:T128,T128,Malware Analysis,source,True
+TechnicalTask:FULL_T_b2b2f43a86b8,FULL_T_b2b2f43a86b8,Malware Monitoring,local_provisional,True
+TechnicalTask:T130,T130,Mathematical Model Validation,source,True
+TechnicalTask:T131,T131,Mathematical Modeling,source,True
+TechnicalTask:T132,T132,Message Encryption,source,True
+TechnicalTask:FULL_T_ffec38c34082,FULL_T_ffec38c34082,Metadata Modeling,local_provisional,True
+TechnicalTask:T134,T134,Mobile Robot Path Planning,source,True
+TechnicalTask:T135,T135,Model Evaluation,source,True
+TechnicalTask:FULL_T_f0f8102ccfd7,FULL_T_f0f8102ccfd7,Negative Testing,local_provisional,True
+TechnicalTask:T137,T137,Network Access Control,source,True
+TechnicalTask:T138,T138,Network Access Management,source,True
+TechnicalTask:T139,T139,Network Administration,source,True
+TechnicalTask:FULL_T_36f03b417367,FULL_T_36f03b417367,Network Capacity Planning,local_provisional,True
+TechnicalTask:FULL_T_eb897054c00d,FULL_T_eb897054c00d,Network Configuration Capture,local_provisional,True
+TechnicalTask:T142,T142,Network Configuration Prototyping,source,True
+TechnicalTask:T143,T143,Network Data Backup,source,True
+TechnicalTask:T144,T144,Network Design Evaluation,source,True
+TechnicalTask:T145,T145,Network Design Optimization,source,True
+TechnicalTask:T146,T146,Network Diagnostic Testing,source,True
+TechnicalTask:T147,T147,Network Forensic Analysis,source,True
+TechnicalTask:FULL_T_8e5ce8a32c4f,FULL_T_8e5ce8a32c4f,Network Integration Testing,local_provisional,True
+TechnicalTask:T149,T149,Network Log Analysis,source,True
+TechnicalTask:FULL_T_0b6a64b6aee2,FULL_T_0b6a64b6aee2,Network Log Monitoring,local_provisional,True
+TechnicalTask:T151,T151,Network Monitoring,source,True
+TechnicalTask:FULL_T_d4beb0885bd0,FULL_T_d4beb0885bd0,Network Performance Analysis,local_provisional,True
+TechnicalTask:FULL_T_e1d40392f06a,FULL_T_e1d40392f06a,Network Performance Monitoring,local_provisional,True
+TechnicalTask:FULL_T_e1d909f2f966,FULL_T_e1d909f2f966,Network Reliability Analysis,local_provisional,True
+TechnicalTask:FULL_T_14098f069c45,FULL_T_14098f069c45,Network Resource Optimization,local_provisional,True
+TechnicalTask:FULL_T_003a9322de89,FULL_T_003a9322de89,Network Security Analysis,local_provisional,True
+TechnicalTask:T157,T157,Network Security Auditing,source,True
+TechnicalTask:T158,T158,Network Security Design,source,True
+TechnicalTask:T159,T159,Network Security Implementation,source,True
+TechnicalTask:FULL_T_27ce4141631c,FULL_T_27ce4141631c,Network Security Troubleshooting,local_provisional,True
+TechnicalTask:FULL_T_79c30a9e99b1,FULL_T_79c30a9e99b1,Network Software Testing,local_provisional,True
+TechnicalTask:T162,T162,Network Traffic Analysis,source,True
+TechnicalTask:T163,T163,Network Troubleshooting,source,True
+TechnicalTask:FULL_T_89a69601b2ab,FULL_T_89a69601b2ab,Network Usage Analysis,local_provisional,True
+TechnicalTask:T165,T165,Object-Oriented Design,source,True
+TechnicalTask:T166,T166,Object-Oriented Programming,source,True
+TechnicalTask:T167,T167,Operating System Administration,source,True
+TechnicalTask:FULL_T_767743107638,FULL_T_767743107638,Operating System Forensics,local_provisional,True
+TechnicalTask:T169,T169,Operational Data Analysis,source,True
+TechnicalTask:T170,T170,Optical Scanning,source,True
+TechnicalTask:T171,T171,Peer-to-Peer Network Testing,source,True
+TechnicalTask:T172,T172,Penetration Testing,source,True
+TechnicalTask:FULL_T_93fbebdb9c89,FULL_T_93fbebdb9c89,Performance Metric Development,local_provisional,True
+TechnicalTask:T174,T174,Performance Testing,source,True
+TechnicalTask:T175,T175,Physical Database Design,source,True
+TechnicalTask:T176,T176,Predictive Model Validation,source,True
+TechnicalTask:T177,T177,Probability and Inference Analysis,source,True
+TechnicalTask:T178,T178,Program Development,source,True
+TechnicalTask:T179,T179,Program Optimization,source,True
+TechnicalTask:FULL_T_0c8649532584,FULL_T_0c8649532584,Program Testing,local_provisional,True
+TechnicalTask:T181,T181,Project Network Analysis,source,True
+TechnicalTask:T182,T182,Puzzle Design,source,True
+TechnicalTask:T183,T183,Raster-to-Vector Conversion,source,True
+TechnicalTask:FULL_T_bc626aa719ac,FULL_T_bc626aa719ac,Regression Testing,local_provisional,True
+TechnicalTask:T185,T185,Remote Sensing Data Analysis,source,True
+TechnicalTask:T186,T186,Resource Utilization Optimization,source,True
+TechnicalTask:T187,T187,Response Automation,source,True
+TechnicalTask:FULL_T_dea11557df54,FULL_T_dea11557df54,Reverse Engineering,local_provisional,True
+TechnicalTask:T189,T189,Robot Control Software Development,source,True
+TechnicalTask:FULL_T_62729dbe4050,FULL_T_62729dbe4050,Robotic Application Testing,local_provisional,True
+TechnicalTask:T191,T191,Robotic System Evaluation,source,True
+TechnicalTask:T192,T192,Robotics Program Debugging,source,True
+TechnicalTask:T193,T193,Root Cause Analysis,source,True
+TechnicalTask:T194,T194,Router Configuration,source,True
+TechnicalTask:T195,T195,Satellite Image Processing,source,True
+TechnicalTask:T196,T196,Security Control Evaluation,source,True
+TechnicalTask:FULL_T_795638b9fde5,FULL_T_795638b9fde5,Security Incident Analysis,local_provisional,True
+TechnicalTask:FULL_T_d3498ae2ec8a,FULL_T_d3498ae2ec8a,Security Incident Investigation,local_provisional,True
+TechnicalTask:FULL_T_63bd4908143d,FULL_T_63bd4908143d,Security Log Monitoring,local_provisional,True
+TechnicalTask:T200,T200,Security Risk Assessment,source,True
+TechnicalTask:T201,T201,Security Testing,source,True
+TechnicalTask:T202,T202,Sensor Data Processing,source,True
+TechnicalTask:FULL_T_65f170073c22,FULL_T_65f170073c22,Server Configuration,local_provisional,True
+TechnicalTask:FULL_T_843e0e8b43d1,FULL_T_843e0e8b43d1,Server Directory Organization,local_provisional,True
+TechnicalTask:T204,T204,Signal Processing,source,True
+TechnicalTask:T205,T205,Simulation Modeling,source,True
+TechnicalTask:FULL_T_1be5700ea2d6,FULL_T_1be5700ea2d6,Software Compatibility Testing,local_provisional,True
+TechnicalTask:T207,T207,Software Defect Analysis,source,True
+TechnicalTask:T208,T208,Software Development,source,True
+TechnicalTask:FULL_T_aaa330e500b7,FULL_T_aaa330e500b7,Software Patch Testing,local_provisional,True
+TechnicalTask:T210,T210,Software Performance Optimization,source,True
+TechnicalTask:T211,T211,Software Requirements Analysis,source,True
+TechnicalTask:T212,T212,Software Security Analysis,source,True
+TechnicalTask:T213,T213,Software System Design,source,True
+TechnicalTask:FULL_T_4ce538e5beab,FULL_T_4ce538e5beab,Software Testing,local_provisional,True
+TechnicalTask:FULL_T_f75d482fc679,FULL_T_f75d482fc679,Software Testing and Validation,local_provisional,True
+TechnicalTask:T216,T216,Source Code Validation,source,True
+TechnicalTask:T217,T217,Spatial Analysis,source,True
+TechnicalTask:T218,T218,Statistical Data Analysis,source,True
+TechnicalTask:T219,T219,Statistical Data Validation,source,True
+TechnicalTask:T220,T220,Statistical Method Validation,source,True
+TechnicalTask:T221,T221,Statistical Modeling,source,True
+TechnicalTask:T222,T222,Statistical Programming,source,True
+TechnicalTask:T223,T223,Statistical Sampling,source,True
+TechnicalTask:T224,T224,Stored Procedure Development,source,True
+TechnicalTask:FULL_T_3e3608d3dc3b,FULL_T_3e3608d3dc3b,Structured Analysis,local_provisional,True
+TechnicalTask:T226,T226,Survey Design,source,True
+TechnicalTask:FULL_T_bf1cafdef094,FULL_T_bf1cafdef094,Symbolic Logic Application,local_provisional,True
+TechnicalTask:T228,T228,System Architecture Design,source,True
+TechnicalTask:T229,T229,System Configuration Optimization,source,True
+TechnicalTask:T230,T230,System Controller Development,source,True
+TechnicalTask:FULL_T_461138f38ba8,FULL_T_461138f38ba8,System Decomposition,local_provisional,True
+TechnicalTask:T232,T232,System Design,source,True
+TechnicalTask:FULL_T_82cb47b9237f,FULL_T_82cb47b9237f,System Imaging,local_provisional,True
+TechnicalTask:FULL_T_872c07792f19,FULL_T_872c07792f19,System Integration,local_provisional,True
+TechnicalTask:FULL_T_594382806c0e,FULL_T_594382806c0e,System Integration Testing,local_provisional,True
+TechnicalTask:T236,T236,System Interaction Modeling,source,True
+TechnicalTask:FULL_T_fc4cf12adbd1,FULL_T_fc4cf12adbd1,System Logging,local_provisional,True
+TechnicalTask:T238,T238,System Modeling and Simulation,source,True
+TechnicalTask:FULL_T_ef4e876d4dba,FULL_T_ef4e876d4dba,System Performance Analysis,local_provisional,True
+TechnicalTask:FULL_T_4ed28ff79055,FULL_T_4ed28ff79055,System Performance Monitoring,local_provisional,True
+TechnicalTask:FULL_T_dbaebf7bba18,FULL_T_dbaebf7bba18,System Performance Testing,local_provisional,True
+TechnicalTask:T241,T241,System Programming,source,True
+TechnicalTask:T242,T242,System Prototyping,source,True
+TechnicalTask:T243,T243,System Scalability Analysis,source,True
+TechnicalTask:FULL_T_3b48e65bbd48,FULL_T_3b48e65bbd48,System Testing,local_provisional,True
+TechnicalTask:T245,T245,System Troubleshooting,source,True
+TechnicalTask:FULL_T_8115561ecd57,FULL_T_8115561ecd57,Test Case Design,local_provisional,True
+TechnicalTask:FULL_T_5108fb542e9a,FULL_T_5108fb542e9a,Test Result Analysis,local_provisional,True
+TechnicalTask:T248,T248,Texture Mapping and Manipulation,source,True
+TechnicalTask:FULL_T_3075d3fb342b,FULL_T_3075d3fb342b,Threat Detection Software Development,local_provisional,True
+TechnicalTask:T249,T249,Threat Simulation,source,True
+TechnicalTask:T250,T250,Trend Analysis,source,True
+TechnicalTask:T251,T251,Usability Testing,source,True
+TechnicalTask:FULL_T_18c4939c2b6c,FULL_T_18c4939c2b6c,User Research Analysis,local_provisional,True
+TechnicalTask:T252,T252,Virtual Reality Development,source,True
+TechnicalTask:T253,T253,Vulnerability Assessment,source,True
+TechnicalTask:T254,T254,Vulnerability Identification,source,True
+TechnicalTask:T255,T255,Vulnerability Scanning,source,True
+TechnicalTask:T256,T256,Waveform Analysis,source,True
+TechnicalTask:T257,T257,Web Application Development,source,True
+TechnicalTask:T258,T258,Web Application Security Testing,source,True
+TechnicalTask:T259,T259,Web Application Testing,source,True
+TechnicalTask:FULL_T_874a71d6cf72,FULL_T_874a71d6cf72,Web Content Indexing,local_provisional,True
+TechnicalTask:T261,T261,Web Development,source,False
+TechnicalTask:T262,T262,Web Performance Optimization,source,True
+TechnicalTask:T263,T263,Web Security Testing,source,True
+TechnicalTask:T264,T264,Web Server Administration,source,True
+TechnicalTask:FULL_T_db1eae1846d7,FULL_T_db1eae1846d7,Web Server Monitoring,local_provisional,True
+TechnicalTask:FULL_T_34a44424d54b,FULL_T_34a44424d54b,Web Usage Analysis,local_provisional,True
+TechnicalTask:T267,T267,Website Structure Modeling,source,True
+TechnicalTask:FULL_T_a7c159734be4,FULL_T_a7c159734be4,Wireless Network Configuration,local_provisional,True
+TechnicalTask:T269,T269,Wireless Security Testing,source,True

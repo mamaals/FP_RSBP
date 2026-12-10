@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 395">
+  <defs>
+    <linearGradient id="veil" x2=".16" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e7f2ff"/><stop offset="1" stop-color="#88b3e7"/></linearGradient>
+    <linearGradient id="bank" x1=".65" x2=".18" y2=".94"><stop stop-color="#fff"/><stop offset=".43" stop-color="#f4f9ff"/><stop offset=".77" stop-color="#c0d8f3"/><stop offset="1" stop-color="#8fb7e5"/></linearGradient>
+    <linearGradient id="light" x2=".23" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e0edfb"/></linearGradient>
+    <linearGradient id="fade" x1="0" x2="1" y2="0"><stop offset=".79" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <mask id="silhouette"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#silhouette)">
+  <path fill="url(#veil)" opacity=".77" d="M0 64c21-28 59-39 86-24 10 5 18 14 22 24 24-4 43 11 48 29 24-2 33 10 41 21 11 12 36 12 45 23-46 19-123 14-159 13L0 162Z"/>
+  <path fill="#9fc4ed" opacity=".63" d="M0 170c38-15 78-12 99 9 14-27 48-34 67-17 20-14 49-5 58 13 34-1 62 9 74 28-48 5-85 35-122 51L0 252Z"/>
+  <path fill="url(#bank)" d="M0 112c31-17 72-9 91 22 8 14 10 27 10 41 24-25 56-24 77-9 11 7 17 18 20 29 16-5 29 0 40 11 5 5 7 12 8 18 26-7 50 7 55 27 28-3 48 13 57 33 30-1 44 8 64 23 27 20 67 24 108 27v61H0Z"/>
+  <path fill="url(#light)" d="M0 134c25-12 62-12 79 12 10 15 8 29 5 45 19-22 55-37 77-22 19 13 18 30 18 41 20-13 34-10 46 1 10 10 12 15 11 25 24-11 43-6 55 9 6 8 11 14 11 21 23-9 42-4 56 18 29-1 50 10 68 25-23-6-53-13-80-9-12-20-40-25-66-12-18-19-46-18-72-7-15-34-54-40-88-18-21-31-73-31-120 0Z"/>
+  <path fill="#f8fbff" opacity=".8" d="M0 289c40-28 94-36 125-14 36-17 69-16 92 12 26-5 47 1 61 26 38-6 53 13 65 25 57-11 76 25 143 28l44-1v30H0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+.env
+.env.*
+data/
+browser_steps/
+browser_import.cypher
+import.cypher
+tests/

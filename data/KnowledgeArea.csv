@@ -1,0 +1,18 @@
+graph_key,id,name
+KnowledgeArea:AI,AI,Artificial Intelligence (AI)
+KnowledgeArea:AL,AL,Algorithmic Foundations (AL)
+KnowledgeArea:AR,AR,Architecture and Organization (AR)
+KnowledgeArea:DM,DM,Data Management (DM)
+KnowledgeArea:FPL,FPL,Foundations of Programming Languages (FPL)
+KnowledgeArea:GIT,GIT,Graphics and Interactive Techniques (GIT)
+KnowledgeArea:HCI,HCI,Human-Computer Interaction (HCI)
+KnowledgeArea:MSF,MSF,Mathematical and Statistical Foundations (MSF)
+KnowledgeArea:NC,NC,Networking and Communication (NC)
+KnowledgeArea:OS,OS,Operating Systems (OS)
+KnowledgeArea:PDC,PDC,Parallel and Distributed Computing (PDC)
+KnowledgeArea:SDF,SDF,Software Development Fundamentals (SDF)
+KnowledgeArea:SE,SE,Software Engineering (SE)
+KnowledgeArea:SEC,SEC,Security (SEC)
+KnowledgeArea:SEP,SEP,"Society, Ethics and Professionalism (SEP)"
+KnowledgeArea:SF,SF,Systems Fundamentals (SF)
+KnowledgeArea:SPD,SPD,Specialized Platform Development (SPD)

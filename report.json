@@ -1,0 +1,44 @@
+{
+  "source_url": "https://docs.google.com/spreadsheets/d/1gZbUiBg7XFWWbTslxN6F6Y-8eiAqTTVxvAv9RZ23eto/edit?gid=285672329",
+  "source_modified_utc": "2026-12-10T14:41:55.666Z",
+  "nodes": {
+    "Concept": 357,
+    "KnowledgeUnit": 74,
+    "KnowledgeArea": 17,
+    "TechnicalTask": 279,
+    "Role": 29,
+    "Course": 64
+  },
+  "relationships": {
+    "CONCEPT_PART_OF": 357,
+    "KU_PART_OF": 74,
+    "PERFORMS": 317,
+    "USES": 373,
+    "COVERS": 458
+  },
+  "total_nodes": 820,
+  "total_relationships": 1579,
+  "audit_verdicts": {
+    "CONTEXTUAL": 106,
+    "PASS": 6,
+    "REVISE EVIDENCE": 96,
+    "VERIFIED": 6,
+    "REVISE MAPPING": 47,
+    "UNVERIFIED": 112
+  },
+  "audit_review_flags": {
+    "False": 242,
+    "True": 131
+  },
+  "human_review_flags": {
+    "False": 373
+  },
+  "issues": {
+    "audit_task_without_performs": 2,
+    "taxonomy_mismatch": 63,
+    "concept_name_conflict": 8
+  },
+  "provisional_task_ids": 81,
+  "mapped_tasks": 198,
+  "roles_with_uses": 29
+}

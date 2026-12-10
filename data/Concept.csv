@@ -1,0 +1,358 @@
+graph_key,id,name
+Concept:C199,C199,Agents
+Concept:C025,C025,Bayesian Network
+Concept:C200,C200,Knowledge Representation
+Concept:C026,C026,Naive Bayes
+Concept:C201,C201,Symbolic Representation
+Concept:C202,C202,Backward Chaining
+Concept:C203,C203,Forward Chaining
+Concept:C204,C204,Boosting and Bagging
+Concept:C027,C027,Classification
+Concept:C029,C029,Clustering
+Concept:C036,C036,Confusion Matrix
+Concept:C205,C205,Convolutional Neural Network
+Concept:C037,C037,Cross-Validation
+Concept:C032,C032,Data Preprocessing
+Concept:C206,C206,Decision Tree
+Concept:C038,C038,Deep Learning
+Concept:C207,C207,Deep Reinforcement Learning
+Concept:C208,C208,Generative Models
+Concept:C035,C035,Gradient Descent
+Concept:C209,C209,K-means
+Concept:C210,C210,Nearest Neighbor Classification
+Concept:C034,C034,Overfitting
+Concept:C211,C211,Random Forest
+Concept:C212,C212,Recommender Systems
+Concept:C213,C213,Recurrent Neural Network
+Concept:C028,C028,Regression
+Concept:C214,C214,Regularization
+Concept:C031,C031,Reinforcement Learning
+Concept:C033,C033,Standardization
+Concept:C030,C030,Supervised Learning
+Concept:C215,C215,Support Vector Machine
+Concept:C216,C216,Training Validation Test Split
+Concept:C217,C217,Heuristic Search
+Concept:C218,C218,Contour Construction
+Concept:C219,C219,Image Segmentation
+Concept:C220,C220,Object Recognition
+Concept:C016,C016,Amortized Analysis
+Concept:C221,C221,Asymptotic Complexity
+Concept:C222,C222,Traveling Salesman Problem
+Concept:C001,C001,Abstract Data Type
+Concept:C002,C002,Array
+Concept:C009,C009,Binary Search
+Concept:C223,C223,Breadth-First Search
+Concept:C224,C224,Bucket Sort
+Concept:C225,C225,Counting Sort
+Concept:C226,C226,Depth-First Search
+Concept:C007,C007,Graph
+Concept:C227,C227,Graph Matching
+Concept:C006,C006,Hash Table
+Concept:C011,C011,Heap
+Concept:C228,C228,Heapsort
+Concept:C229,C229,Insertion Sort
+Concept:C230,C230,Kruskal's Algorithm
+Concept:C231,C231,Linear Search
+Concept:C003,C003,Linked List
+Concept:C232,C232,Merge Sort
+Concept:C233,C233,Minimum Spanning Tree
+Concept:C234,C234,Prim's Algorithm
+Concept:C012,C012,Priority Queue
+Concept:C005,C005,Queue
+Concept:C235,C235,Quicksort
+Concept:C236,C236,Radix Sort
+Concept:C237,C237,Search Algorithms
+Concept:C238,C238,Selection Sort
+Concept:C010,C010,Shortest Path
+Concept:C239,C239,Sorting Algorithms
+Concept:C004,C004,Stack
+Concept:C240,C240,Timsort
+Concept:C013,C013,Topological Sort
+Concept:C008,C008,Tree
+Concept:C241,C241,Context-Free Grammar
+Concept:C242,C242,Context-Sensitive Grammar
+Concept:C243,C243,Deterministic Finite Automaton
+Concept:C244,C244,Formal Grammar
+Concept:C245,C245,Pushdown Automata
+Concept:C246,C246,Recursively Enumerable Grammar
+Concept:C247,C247,Regular Expressions
+Concept:C248,C248,Regular Grammar
+Concept:C017,C017,Turing Machine
+Concept:C249,C249,Approximation Algorithms
+Concept:C250,C250,Backtracking
+Concept:C251,C251,Branch and Bound
+Concept:C252,C252,Brute Force
+Concept:C253,C253,Decrease-and-Conquer
+Concept:C254,C254,Divide and Conquer
+Concept:C014,C014,Dynamic Programming
+Concept:C255,C255,Greedy Algorithms
+Concept:C256,C256,Iterative Improvement
+Concept:C257,C257,Randomized Algorithms
+Concept:C015,C015,Recursion
+Concept:C258,C258,Transform-and-Conquer
+Concept:C259,C259,Assembly Language
+Concept:C260,C260,Combinational Circuits
+Concept:C018,C018,Combinational Logic
+Concept:C019,C019,Sequential Logic
+Concept:C261,C261,Cache Memory
+Concept:C262,C262,Quantum Computing
+Concept:C263,C263,Association Rules
+Concept:C264,C264,Exploratory Data Analysis
+Concept:C265,C265,Replication
+Concept:C049,C049,ACID
+Concept:C266,C266,Distributed Transactions
+Concept:C051,C051,Isolation Level
+Concept:C050,C050,Serializability
+Concept:C267,C267,Data Modeling
+Concept:C268,C268,NoSQL Databases
+Concept:C269,C269,Access Paths
+Concept:C044,C044,B+ Tree
+Concept:C270,C270,Database Tuning
+Concept:C046,C046,External Sorting
+Concept:C045,C045,Hash Index
+Concept:C047,C047,Hash Join
+Concept:C271,C271,Index Selection
+Concept:C272,C272,Index Structures
+Concept:C273,C273,Index-only Plans
+Concept:C274,C274,Parallel Query Processing
+Concept:C048,C048,Query Optimization
+Concept:C275,C275,Query Plan Construction
+Concept:C276,C276,Selectivity Estimation
+Concept:C277,C277,SQL Index Creation
+Concept:C278,C278,Database Trigger
+Concept:C279,C279,Relational Algebra
+Concept:C280,C280,SQL
+Concept:C281,C281,SQL Update Sublanguage
+Concept:C043,C043,Boyce-Codd Normal Form
+Concept:C040,C040,Candidate Key
+Concept:C042,C042,Database Normalization
+Concept:C041,C041,Functional Dependency
+Concept:C039,C039,Referential Integrity
+Concept:C059,C059,Abstract Base Class
+Concept:C282,C282,Classes and Objects
+Concept:C063,C063,Collection Class
+Concept:C058,C058,Data Hiding
+Concept:C055,C055,Dynamic Dispatch
+Concept:C057,C057,Encapsulation
+Concept:C056,C056,Exception Handling
+Concept:C053,C053,Inheritance
+Concept:C283,C283,Interfaces
+Concept:C062,C062,Iterator
+Concept:C054,C054,Method Overriding
+Concept:C052,C052,Object-Oriented Design
+Concept:C061,C061,Subtype Polymorphism
+Concept:C060,C060,Subtyping
+Concept:C284,C284,Ubiquitous Computing
+Concept:C285,C285,Computer Animation
+Concept:C064,C064,Aspect Ratio
+Concept:C065,C065,Frame Rate
+Concept:C067,C067,Motion Blur
+Concept:C066,C066,RGB
+Concept:C286,C286,Convolution
+Concept:C287,C287,Fourier Transform
+Concept:C288,C288,Histogram Equalization
+Concept:C289,C289,Augmented Reality
+Concept:C290,C290,Mixed Reality
+Concept:C291,C291,Virtual Reality
+Concept:C292,C292,Graphical User Interface
+Concept:C068,C068,Affine Transformation
+Concept:C076,C076,Anti-Aliasing
+Concept:C293,C293,Coordinate-system Transformations
+Concept:C073,C073,Depth Buffering
+Concept:C070,C070,Projective Geometry
+Concept:C071,C071,Rendering Equation
+Concept:C069,C069,Scene Graph
+Concept:C294,C294,Shader-based Rendering
+Concept:C074,C074,Texture Mapping
+Concept:C072,C072,Triangle Rasterization
+Concept:C295,C295,Shader Programming
+Concept:C296,C296,Design Patterns and Guidelines
+Concept:C297,C297,Prototyping
+Concept:C298,C298,Heuristic Evaluation
+Concept:C299,C299,Usability Evaluation
+Concept:C085,C085,Cognitive Bias
+Concept:C300,C300,Contextual Inquiry
+Concept:C078,C078,Formative Study
+Concept:C079,C079,Interview
+Concept:C082,C082,Persona
+Concept:C080,C080,Survey
+Concept:C087,C087,Universal Design
+Concept:C081,C081,Usability Testing
+Concept:C077,C077,User Needs-Finding
+Concept:C107,C107,Integration
+Concept:C091,C091,Cardinality
+Concept:C090,C090,Function
+Concept:C092,C092,Modular Arithmetic
+Concept:C301,C301,Predicate Logic
+Concept:C302,C302,Propositional Logic
+Concept:C089,C089,Relation
+Concept:C088,C088,Set
+Concept:C093,C093,Truth Table
+Concept:C303,C303,Basis
+Concept:C104,C104,Eigenvalue
+Concept:C105,C105,Eigenvector
+Concept:C304,C304,Linear Independence
+Concept:C305,C305,Linear Transformations
+Concept:C103,C103,Matrix
+Concept:C306,C306,Orthogonality
+Concept:C307,C307,Principal Component Analysis
+Concept:C308,C308,Row Reduction
+Concept:C309,C309,Span
+Concept:C102,C102,Vector
+Concept:C095,C095,Bayes Theorem
+Concept:C097,C097,Expected Value
+Concept:C310,C310,Random Variables
+Concept:C311,C311,Sample Space
+Concept:C096,C096,Variance
+Concept:C099,C099,Confidence Interval
+Concept:C100,C100,Correlation
+Concept:C312,C312,Dimensionality Reduction
+Concept:C313,C313,Hypothesis Testing
+Concept:C314,C314,Multivariate Data Analysis
+Concept:C315,C315,Multivariate Regression
+Concept:C098,C098,Point Estimation
+Concept:C101,C101,Regression
+Concept:C109,C109,Client-Server Architecture
+Concept:C108,C108,DNS
+Concept:C316,C316,Fog Computing
+Concept:C111,C111,HTTP
+Concept:C110,C110,Peer-to-Peer Architecture
+Concept:C114,C114,Socket API
+Concept:C113,C113,UDP
+Concept:C317,C317,Uniform Resource Identifiers
+Concept:C318,C318,Load Balancing
+Concept:C117,C117,Congestion Control
+Concept:C115,C115,Error Control
+Concept:C116,C116,Flow Control
+Concept:C319,C319,Retransmission
+Concept:C112,C112,TCP
+Concept:C320,C320,Window-based Flow Control
+Concept:C121,C121,BGP
+Concept:C120,C120,CIDR
+Concept:C118,C118,Forwarding Table
+Concept:C321,C321,IP Versions
+Concept:C119,C119,NAT
+Concept:C322,C322,Routing Hierarchy
+Concept:C323,C323,Intrusion Detection
+Concept:C324,C324,Medium Access Control
+Concept:C124,C124,Critical Region
+Concept:C125,C125,Deadlock
+Concept:C129,C129,Multithreading
+Concept:C123,C123,Race Condition
+Concept:C128,C128,Reentrancy
+Concept:C127,C127,Spinlock
+Concept:C126,C126,Starvation
+Concept:C122,C122,Thread
+Concept:C131,C131,Thread API
+Concept:C130,C130,Thread Creation
+Concept:C325,C325,Thread-safe Code
+Concept:C326,C326,File System API
+Concept:C327,C327,Paging
+Concept:C328,C328,Virtual Memory
+Concept:C329,C329,Context Switching
+Concept:C330,C330,Dispatching
+Concept:C331,C331,Fairness and Starvation
+Concept:C332,C332,First Come First Serve
+Concept:C333,C333,Multilevel Scheduling
+Concept:C334,C334,Non-preemptive Scheduling
+Concept:C335,C335,Preemptive Scheduling
+Concept:C336,C336,Priority Scheduling
+Concept:C337,C337,Round Robin
+Concept:C338,C338,Scheduling Algorithms
+Concept:C339,C339,Shortest Job First
+Concept:C340,C340,SMP Scheduling
+Concept:C341,C341,Virtualization
+Concept:C342,C342,MapReduce
+Concept:C343,C343,Modeling and Simulation
+Concept:C344,C344,Message Passing
+Concept:C345,C345,Socket Communication
+Concept:C134,C134,Deployment
+Concept:C137,C137,Atomicity
+Concept:C138,C138,Consensus
+Concept:C135,C135,Consistency
+Concept:C346,C346,Parallelism
+Concept:C136,C136,Race Condition
+Concept:C133,C133,Time Slicing
+Concept:C165,C165,Abstraction
+Concept:C162,C162,Assignment Statement
+Concept:C347,C347,Conditional Statements
+Concept:C161,C161,Control Flow
+Concept:C166,C166,Data Encapsulation
+Concept:C348,C348,Debugging
+Concept:C168,C168,Exception Handling
+Concept:C349,C349,File I/O
+Concept:C350,C350,Functions
+Concept:C351,C351,Iterative Statements
+Concept:C352,C352,Libraries and Frameworks
+Concept:C353,C353,Modularity
+Concept:C163,C163,Parameter Passing
+Concept:C159,C159,Primitive Data Type
+Concept:C167,C167,Recursion
+Concept:C164,C164,Scope
+Concept:C160,C160,State Transition
+Concept:C158,C158,Variable
+Concept:C354,C354,Agile Development
+Concept:C355,C355,Model View Controller
+Concept:C356,C356,Software Architecture
+Concept:C357,C357,Requirements Engineering
+Concept:C175,C175,Continuous Integration
+Concept:C174,C174,Dynamic Analysis
+Concept:C178,C178,UML
+Concept:C358,C358,Software Verification and Validation
+Concept:C359,C359,Buffer Overflow
+Concept:C152,C152,Fuzzing
+Concept:C151,C151,Input Validation
+Concept:C360,C360,Malware
+Concept:C361,C361,Security Testing
+Concept:C362,C362,SQL Injection
+Concept:C363,C363,Type Safety
+Concept:C148,C148,Asymmetric Encryption
+Concept:C364,C364,Digital Signature
+Concept:C149,C149,Hashing
+Concept:C365,C365,Message Authentication
+Concept:C366,C366,Public-Key Cryptography
+Concept:C147,C147,Symmetric Encryption
+Concept:C367,C367,Evidence Acquisition
+Concept:C368,C368,Log Analysis
+Concept:C150,C150,Access Control
+Concept:C145,C145,Authentication
+Concept:C146,C146,Authorization
+Concept:C142,C142,Availability
+Concept:C140,C140,Confidentiality
+Concept:C141,C141,Integrity
+Concept:C144,C144,Least Privilege
+Concept:C143,C143,Risk Assessment
+Concept:C369,C369,Security Governance
+Concept:C157,C157,Context-Aware Computing
+Concept:C153,C153,Social Implications of Computing
+Concept:C370,C370,Copyright
+Concept:C371,C371,Boolean Logic Simplification
+Concept:C198,C198,Continuous System
+Concept:C197,C197,Discrete System
+Concept:C372,C372,Finite State Machine
+Concept:C189,C189,Logic Gate
+Concept:C373,C373,Memory
+Concept:C191,C191,Register
+Concept:C192,C192,Datapath
+Concept:C190,C190,Flip-Flop
+Concept:C193,C193,Logic Minimization
+Concept:C374,C374,Pipelining
+Concept:C196,C196,Remote Procedure Call
+Concept:C194,C194,Sum of Products
+Concept:C375,C375,Embedded Systems
+Concept:C376,C376,Game Engine
+Concept:C377,C377,Level Design
+Concept:C378,C378,Mechanics-Dynamics-Aesthetics Model
+Concept:C379,C379,Asynchronous Computing
+Concept:C380,C380,Mobile UI
+Concept:C188,C188,Accessibility
+Concept:C184,C184,API
+Concept:C183,C183,Cloud Service
+Concept:C182,C182,CSS
+Concept:C187,C187,Document Object Model
+Concept:C179,C179,HTML5
+Concept:C180,C180,JavaScript
+Concept:C381,C381,Relational Database
+Concept:C382,C382,Scalability
+Concept:C186,C186,Software as a Service
+Concept:C383,C383,Web Programming Languages

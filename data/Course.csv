@@ -1,0 +1,65 @@
+graph_key,id,name,name_id,course_code,course_type,semester
+Course:EF234101,EF234101,Fundamental Programming,Dasar Pemrograman,EF234101,Compulsory,1
+Course:EF234102,EF234102,Digital System,Sistem Digital,EF234102,Compulsory,1
+Course:EF234103,EF234103,Linear Algebra,Aljabar Linier,EF234103,Compulsory,1
+Course:EF234104,EF234104,Database System,Sistem Basis Data,EF234104,Compulsory,1
+Course:EF234201,EF234201,Data Structure,Struktur Data,EF234201,Compulsory,2
+Course:EF234202,EF234202,Operating System,Sistem Operasi,EF234202,Compulsory,2
+Course:EF234203,EF234203,Computer Organization,Organisasi Komputer,EF234203,Compulsory,2
+Course:EF234204,EF234204,Numerical Computation,Komputasi Numerik,EF234204,Compulsory,2
+Course:EF234301,EF234301,Web Programming,Pemrograman Web,EF234301,Compulsory,3
+Course:EF234302,EF234302,Object Oriented Programming,Pemrograman Berorientasi Obyek,EF234302,Compulsory,3
+Course:EF234303,EF234303,Computer Network,Jaringan Komputer,EF234303,Compulsory,3
+Course:EF234304,EF234304,Graph Theory,Teori Graf,EF234304,Compulsory,3
+Course:EF234305,EF234305,Discrete Mathematics,Matematika Diskrit,EF234305,Compulsory,3
+Course:EF234307,EF234307,Software Development Principles,Konsep Pengembangan Perangkat Lunak,EF234307,Compulsory,3
+Course:EF234401,EF234401,Network Programming,Pemrograman Jaringan,EF234401,Compulsory,4
+Course:EF234402,EF234402,Probabilistic and Statistic,Probabilitas dan Statistik,EF234402,Compulsory,4
+Course:EF234403,EF234403,Automata,Otomata,EF234403,Compulsory,4
+Course:EF234404,EF234404,Database Management,Manajemen Basis Data,EF234404,Compulsory,4
+Course:EF234405,EF234405,Algorithm Design and Analysis,Perancangan dan Analisis Algoritma,EF234405,Compulsory,4
+Course:EF234406,EF234406,Machine Learning,Pembelajaran Mesin,EF234406,Compulsory,4
+Course:EF234501,EF234501,Framework-based Programming,Pemrograman Berbasis Kerangka Kerja,EF234501,Compulsory,5
+Course:EF234502,EF234502,Information Security,Keamanan Informasi dan Jaringan,EF234502,Compulsory,5
+Course:EF234503,EF234503,Modeling and Simulation,Pemodelan dan Simulasi,EF234503,Compulsory,5
+Course:EF234504,EF234504,Computer Graphics,Grafika Komputer,EF234504,Compulsory,5
+Course:EF234505,EF234505,Knowledge based Engineering,Rekayasa Pengetahuan,EF234505,Compulsory,5
+Course:EF234506,EF234506,Inter-Network Technology,Teknologi Antar Jaringan,EF234506,Elective,5-7 (elective)
+Course:EF234507,EF234507,Wireless Network,Jaringan Nirkabel,EF234507,Elective,5-7 (elective)
+Course:EF234508,EF234508,Distributed System,Sistem Terdistribusi,EF234508,Elective,5-7 (elective)
+Course:EF234510,EF234510,Operations Research,Riset Operasi,EF234510,Elective,5-7 (elective)
+Course:EF234511,EF234511,Game Development Techniques,Teknik Pengembangan Game,EF234511,Elective,5-7 (elective)
+Course:EF234513,EF234513,Enterprise Systems,Sistem Enterprise,EF234513,Elective,5-7 (elective)
+Course:EF234514,EF234514,Information Technology Governance,Tata Kelola Teknologi Informasi,EF234514,Elective,5-7 (elective)
+Course:EF234517,EF234517,Image Processing and Computer Vision,Pengolahan Citra dan Visi Komputer,EF234517,Elective,5-7 (elective)
+Course:EF234518,EF234518,Data Mining,Penambangan Data,EF234518,Elective,5-7 (elective)
+Course:EF234601,EF234601,Mobile Programming,Pemrograman Perangkat Bergerak,EF234601,Compulsory,6
+Course:EF234602,EF234602,Human and Computer Interaction,Interaksi Manusia dan Komputer,EF234602,Compulsory,6
+Course:EF234604,EF234604,Mobile Computing,Komputasi Bergerak,EF234604,Elective,5-7 (elective)
+Course:EF234605,EF234605,Pervasive Computing and Sensor Networks,Komputasi Pervasif dan Jaringan Sensor,EF234605,Elective,5-7 (elective)
+Course:EF234606,EF234606,Network Security,Keamanan Jaringan,EF234606,Elective,5-7 (elective)
+Course:EF234607,EF234607,Application Security,Keamanan Aplikasi,EF234607,Elective,5-7 (elective)
+Course:EF234608,EF234608,Interface Based Programming,Pemrograman Berbasis Antarmuka,EF234608,Elective,5-7 (elective)
+Course:EF234609,EF234609,Dynamic Systems Simulation,Simulasi Sistem Dinamis,EF234609,Elective,5-7 (elective)
+Course:EF234610,EF234610,Agent Based Simulation,Simulasi Berbasis Agen,EF234610,Elective,5-7 (elective)
+Course:EF234611,EF234611,Forecasting Techniques,Teknik Peramalan,EF234611,Elective,5-7 (elective)
+Course:EF234612,EF234612,Computer Animation and 3D Modeling,Animasi Komputer dan Pemodelan 3D,EF234612,Elective,5-7 (elective)
+Course:EF234613,EF234613,Educational and Simulation Games,Game Edukasi dan Simulasi,EF234613,Elective,5-7 (elective)
+Course:EF234614,EF234614,User Experience Design,Desain Pengalaman Pengguna,EF234614,Elective,5-7 (elective)
+Course:EF234615,EF234615,System Audit,Audit Sistem,EF234615,Elective,5-7 (elective)
+Course:EF234616,EF234616,Distributed Database,Basis Data Terdistribusi,EF234616,Elective,5-7 (elective)
+Course:EF234617,EF234617,Geographic Information Systems,Sistem Informasi Geografis,EF234617,Elective,5-7 (elective)
+Course:EF234618,EF234618,Game Engine,Game Engine,EF234618,Elective,5-7 (elective)
+Course:EF234619,EF234619,Deep Learning,Deep Learning,EF234619,Elective,5-7 (elective)
+Course:EF234701,EF234701,Professional Ethics,Etika Profesi,EF234701,Compulsory,7
+Course:EF234703,EF234703,IoT Technology,Teknologi IoT,EF234703,Elective,5-7 (elective)
+Course:EF234704,EF234704,Cloud Computing,Komputasi Awan,EF234704,Elective,5-7 (elective)
+Course:EF234705,EF234705,Digital Forensics,Forensik Digital,EF234705,Elective,5-7 (elective)
+Course:EF234706,EF234706,Signal Processing Programming,Pemrograman Pengolahan Sinyal,EF234706,Elective,5-7 (elective)
+Course:EF234708,EF234708,Multivariate Data Analysis,Analisis Data Multivariat,EF234708,Elective,5-7 (elective)
+Course:EF234709,EF234709,Object Oriented Simulation,Simulasi Berorientasi Obyek,EF234709,Elective,5-7 (elective)
+Course:EF234710,EF234710,Intelligence Game,Game Cerdas,EF234710,Elective,5-7 (elective)
+Course:EF234711,EF234711,Extended Reality,Realitas X,EF234711,Elective,5-7 (elective)
+Course:EF234712,EF234712,Big Data,Big Data,EF234712,Elective,5-7 (elective)
+Course:EF234713,EF234713,Quantum Computing,Komputasi Kuantum,EF234713,Elective,5-7 (elective)
+Course:EF234801,EF234801,Final Project,Tugas Akhir,EF234801,Compulsory,8
