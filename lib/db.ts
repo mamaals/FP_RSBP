@@ -1,5 +1,7 @@
 import neo4j, { type Driver } from "neo4j-driver";
-import type { Query } from "./retrieval.ts";
+import type { RecordResult } from "./retrieval.ts";
+
+export type RagQuery = (cypher: string, params?: Record<string, unknown>) => Promise<RecordResult[]>;
 
 const cache = globalThis as typeof globalThis & { indusSeerDriver?: Driver };
 
@@ -19,7 +21,7 @@ export function getDriver() {
   return cache.indusSeerDriver;
 }
 
-export async function readGraph<T>(read: (query: Query) => Promise<T>) {
+export async function readGraph<T>(read: (query: RagQuery) => Promise<T>) {
   const session = getDriver().session({
     database: process.env.NEO4J_DATABASE || "neo4j",
     defaultAccessMode: neo4j.session.READ,
@@ -29,6 +31,21 @@ export async function readGraph<T>(read: (query: Query) => Promise<T>) {
       const result = await transaction.run(cypher, params);
       return result.records;
     }), { timeout: 8_000 });
+  } finally {
+    await session.close();
+  }
+}
+
+export async function writeGraph<T>(write: (query: RagQuery) => Promise<T>) {
+  const session = getDriver().session({
+    database: process.env.NEO4J_DATABASE || "neo4j",
+    defaultAccessMode: neo4j.session.WRITE,
+  });
+  try {
+    return await session.executeWrite((transaction) => write(async (cypher, params) => {
+      const result = await transaction.run(cypher, params);
+      return result.records;
+    }), { timeout: 60_000 });
   } finally {
     await session.close();
   }

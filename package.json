@@ -11,7 +11,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-isolation=none tests/*.test.ts",
-    "test:integration": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --test --test-isolation=none tests/integration.ts"
+    "test:integration": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --test --test-isolation=none tests/integration.ts",
+    "rag:index": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/index-rag.ts"
   },
   "dependencies": {
     "cytoscape": "^3.33.1",

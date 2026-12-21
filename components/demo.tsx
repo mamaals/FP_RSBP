@@ -27,8 +27,9 @@ export function LiveDemo() {
   }, [attempt]);
 
   const proof = state?.proof;
-  return <div className="live-demo">
-    {!state && <p role="status">Loading the example from Neo4j…</p>}
+  return <div className="live-demo specimen-sheet paper-surface">
+    <p className="specimen-tag">Neo4j live proof trace</p>
+    {!state && <p role="status">Loading the example from Neo4j...</p>}
     {state?.failed && <div role="alert">
       <p>The example could not be loaded from Neo4j.</p>
       <button className="secondary" type="button" onClick={() => { setState(undefined); setAttempt(attempt + 1); }}>Retry</button>
@@ -42,9 +43,9 @@ export function LiveDemo() {
         <p>{proof.rules.map((rule) => `Rule ${rule.slice(1)} · ${rules[rule].name}`).join(" / ")}</p>
         <p>{conclusions(proof).at(-1)?.replace(/^R\d · /, "")}</p>
         {proof.edges.flatMap((edge) => sourceLinks(edge, proof.nodes)).map(({ href, label }) =>
-          <a className="inline-link" key={href} href={href} target="_blank" rel="noreferrer">{label} ↗</a>)}
+          <a className="inline-link" key={href} href={href} target="_blank" rel="noreferrer">{label}</a>)}
       </li>
     </ol>}
-    <Link className="inline-link demo-open" href={`/explore?by=role&id=${encodeURIComponent(example.role)}`}>Open Database Architects in the explorer <span aria-hidden="true">↗</span></Link>
+    <Link className="inline-link demo-open" href={`/explore?by=role&id=${encodeURIComponent(example.role)}`}>Open Database Architects in the explorer</Link>
   </div>;
 }

@@ -1,0 +1,61 @@
+import type { Entity, InputKind, Mode, Proof, Rule } from "./model.ts";
+
+export type RagProviderName = "gemini" | "openai" | "ollama" | "local";
+
+export type RagAnchor = {
+  entity: Entity;
+  score: number;
+  sources: ("vector" | "fulltext" | "lexical" | "focus")[];
+};
+
+export type RagCitation = {
+  id: string;
+  title: string;
+  rootKey: string;
+  rootKind: InputKind;
+  target: Entity;
+  summary: string;
+  rules: Rule[];
+  proof: Proof;
+  evidenceSources: { label: string; href: string }[];
+};
+
+export type RagTelemetry = {
+  vectorHits: number;
+  fulltextHits: number;
+  fusedAnchors: number;
+  proofCount: number;
+  indexMode: "neo4j-native" | "fallback-scan";
+  embeddingProvider: RagProviderName;
+  embeddingDimensions: number;
+  synthesizerProvider: RagProviderName;
+  synthesizerModel: string;
+  fallbackReason?: string;
+};
+
+export type RagRequest = {
+  question: string;
+  mode?: Mode;
+  focusKey?: string;
+};
+
+export type RagResponse = {
+  question: string;
+  language: "id" | "en";
+  mode: Mode;
+  answer: string;
+  anchors: RagAnchor[];
+  citations: RagCitation[];
+  recommendedRoot?: { key: string; kind: InputKind; name: string };
+  telemetry: RagTelemetry;
+};
+
+export type RagStatus = {
+  vectorIndexReady: boolean;
+  fulltextIndexReady: boolean;
+  indexedNodes: number;
+  totalNodes: number;
+  embeddingProvider: RagProviderName;
+  synthesizerProvider: RagProviderName;
+  synthesizerModel: string;
+};

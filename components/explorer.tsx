@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Catalog, Entity, Exploration, FactPath, Finding, InputKind, Mode, Relation } from "../lib/model.ts";
 import { kinds, kindNames } from "../lib/model.ts";
+import type { RagCitation } from "../lib/rag-types.ts";
 import { example, modeDescriptions } from "../lib/guide.ts";
 import { graphWindow, mergeGraph } from "../lib/subgraph.ts";
 import { reveal } from "../lib/transitions";
@@ -13,18 +14,31 @@ import { GraphControl, KnowledgeGraph } from "./graph";
 import type { Selection } from "./graph";
 import { Icon } from "./icon";
 import { NetworkInspector } from "./network-inspector";
+import { RagPanel } from "./rag-panel";
 import { SiteNav } from "./site";
 
-type Location = { kind: InputKind; key: string; mode: Mode };
-const defaultLocation: Location = { kind: "Role", key: "", mode: "filtered" };
+type Location = { kind: InputKind; key: string; mode: Mode; panel: "rag" | null; ask: string };
+const defaultLocation: Location = { kind: "Role", key: "", mode: "filtered", panel: null, ask: "" };
 const pageSize = 72;
 const demoHref = `/explore?by=role&id=${encodeURIComponent(example.role)}`;
 
 function readLocation(): Location {
   const params = new URLSearchParams(window.location.search);
-  const kind = (Object.keys(catalogTypes) as InputKind[]).find((item) => item.toLowerCase() === params.get("by")) ?? "Role";
   const key = params.get("id") ?? "";
-  return { kind, key: key.startsWith(`${kind}:`) ? key : "", mode: params.get("mode") === "exploratory" ? "exploratory" : "filtered" };
+  const inferred = (Object.keys(catalogTypes) as InputKind[]).find((item) => key.startsWith(`${item}:`));
+  const kind =
+    (Object.keys(catalogTypes) as InputKind[]).find((item) => item.toLowerCase() === params.get("by")) ??
+    inferred ??
+    "Role";
+  const ask = params.get("ask")?.trim() ?? "";
+  const panel = params.get("panel") === "rag" || Boolean(ask) ? "rag" : null;
+  return {
+    kind,
+    key: key.startsWith(`${kind}:`) ? key : "",
+    mode: params.get("mode") === "exploratory" ? "exploratory" : "filtered",
+    panel,
+    ask,
+  };
 }
 
 async function get<T>(params: Record<string, string>, signal?: AbortSignal): Promise<T> {
@@ -42,12 +56,17 @@ export function Explorer() {
   const [catalogError, setCatalogError] = useState("");
   const [result, setResult] = useState<{ id: string; data?: Exploration; error?: string }>();
   const [retry, setRetry] = useState(0);
+  const [focusEntity, setFocusEntity] = useState<Entity | undefined>(undefined);
+  const [pendingCitation, setPendingCitation] = useState<{ citation: RagCitation; nonce: number } | null>(null);
   const latestData = useRef<Exploration>(undefined);
-  const { kind, key, mode } = location;
+  const ragReturnFocus = useRef<HTMLElement | null>(null);
+  const emptyRagButton = useRef<HTMLButtonElement>(null);
+  const { kind, key, mode, panel, ask } = location;
   const request = `${key}/${mode}/${retry}`;
   const pending = Boolean(key && request !== result?.id);
   const resultError = request === result?.id ? result.error : undefined;
   const data = key ? result?.data ?? latestData.current : undefined;
+  const ragOpen = panel === "rag";
 
   useEffect(() => {
     const restore = () => setLocation(readLocation());
@@ -65,7 +84,10 @@ export function Explorer() {
   }, [retry]);
 
   useEffect(() => {
-    if (!key) return;
+    if (!key) {
+      setFocusEntity(undefined);
+      return;
+    }
     const controller = new AbortController();
     get<Exploration>({ action: "explore", key, mode }, controller.signal)
       .then((data) => {
@@ -79,22 +101,60 @@ export function Explorer() {
     return () => controller.abort();
   }, [key, mode, request]);
 
-  function navigate(next: Location) {
+  const navigate = useCallback((next: Location) => {
     const search = new URLSearchParams({ by: next.kind.toLowerCase() });
     if (next.key) search.set("id", next.key);
     if (next.mode === "exploratory") search.set("mode", next.mode);
+    if (next.panel === "rag") search.set("panel", "rag");
+    if (next.panel === "rag" && next.ask) search.set("ask", next.ask);
     if (`?${search}` !== window.location.search) window.history.pushState(null, "", `?${search}`);
     setLocation(next);
-  }
+  }, []);
 
   function choose(entity: Entity) {
-    navigate({ kind: entity.kind as InputKind, key: entity.key, mode });
+    navigate({ kind: entity.kind as InputKind, key: entity.key, mode, panel: null, ask: "" });
   }
+
+  function openRag(trigger?: HTMLElement | null) {
+    if (trigger) ragReturnFocus.current = trigger;
+    else if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      ragReturnFocus.current = document.activeElement;
+    }
+    navigate({ ...location, panel: "rag" });
+  }
+
+  const closeRag = useCallback(() => {
+    navigate({ ...location, panel: null, ask: "" });
+    const target = ragReturnFocus.current?.isConnected ? ragReturnFocus.current : emptyRagButton.current;
+    requestAnimationFrame(() => target?.focus());
+  }, [location, navigate]);
+
+  const closeRagOnly = useCallback(() => {
+    if (location.panel !== "rag") return;
+    navigate({ ...location, panel: null, ask: "" });
+  }, [location, navigate]);
+
+  function focusCitation(citation: RagCitation) {
+    setPendingCitation({ citation, nonce: Date.now() });
+    if (location.key !== citation.rootKey || location.kind !== citation.rootKind) {
+      navigate({
+        kind: citation.rootKind,
+        key: citation.rootKey,
+        mode,
+        panel: "rag",
+        ask: location.ask,
+      });
+    }
+  }
+
+  const consumedCitation = useCallback(() => {
+    setPendingCitation(null);
+  }, []);
 
   return <>
     <a href="#main" className="skip-link">Skip to graph workspace</a>
-    <SiteNav page="explore" />
-    <main className="network-workspace" id="main" tabIndex={-1}>
+    <SiteNav page="explore" ragActive={ragOpen} />
+    <main className="network-workspace" id="main" tabIndex={-1} data-rag={ragOpen ? "true" : undefined}>
       <div className="workspace-entry">
         <CatalogSearch key={kind} catalog={catalog} category={kind} choose={choose} />
         <AnimatePresence initial={false} mode="wait">
@@ -104,20 +164,51 @@ export function Explorer() {
           </motion.div>}
         </AnimatePresence>
       </div>
-      {data && <Workspace data={data} loading={pending} onExplore={choose} onMode={(value) => navigate({ ...location, mode: value })} />}
-      {!data && !pending && !resultError && <section className="network-entry-empty">
-        <h1>Find a starting point</h1>
-        <p>Search for a role, an ITS course or a concept.</p>
-        <a className="text-action" href={demoHref} onClick={(event) => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault(); navigate({ kind: "Role", key: example.role, mode });
-        }}>Open Database Architects <Icon name="arrow" size={16} /></a>
-      </section>}
-      {pending && <p className="workspace-notice" role="status">Loading graph…</p>}
-      {(catalogError || resultError) && <div className="workspace-notice glass-surface" role="alert">
+      {data && (
+        <Workspace
+          data={data}
+          loading={pending}
+          onExplore={choose}
+          onMode={(value) => navigate({ ...location, mode: value })}
+          ragOpen={ragOpen}
+          onOpenRag={openRag}
+          onCloseRag={closeRagOnly}
+          onFocusEntityChange={setFocusEntity}
+          pendingCitation={pendingCitation}
+          onConsumedCitation={consumedCitation}
+        />
+      )}
+      {!data && !pending && !resultError && <>
+        <section className="network-entry-empty">
+          <h1>Find a starting point</h1>
+          <p>Search for a role, an ITS course, or a concept, or ask GraphRAG directly.</p>
+          <div className="empty-actions">
+            <a className="text-action" href={demoHref} onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault(); navigate({ kind: "Role", key: example.role, mode, panel: null, ask: "" });
+            }}>Open Database Architects <Icon name="arrow" size={16} /></a>
+            <button type="button" className="rag-trigger" ref={emptyRagButton} aria-expanded={ragOpen}
+              onClick={() => ragOpen ? closeRag() : openRag(emptyRagButton.current)}>
+              <Icon name="message" size={17} /> Ask GraphRAG
+            </button>
+          </div>
+        </section>
+      </>}
+      {pending && <p className="workspace-notice" role="status">Loading graph...</p>}
+      {(catalogError || resultError) && <div className="workspace-notice paper-surface" role="alert">
         <span>{resultError ?? catalogError}</span>
         <button type="button" className="text-action" onClick={() => setRetry((value) => value + 1)}>Retry</button>
       </div>}
+      <RagPanel
+        open={ragOpen}
+        mode={mode}
+        onMode={(value) => navigate({ ...location, mode: value })}
+        focusEntity={focusEntity}
+        initialQuestion={ask}
+        onFocusCitation={focusCitation}
+        onExploreEntity={choose}
+        onClose={closeRag}
+      />
     </main>
   </>;
 }
@@ -133,8 +224,28 @@ function initial(key: string): Interaction {
   return { key, proofNumber: 0, pane: null, isolated: false, limit: pageSize, extra: [], pages: {} };
 }
 
-function Workspace({ data, loading, onExplore, onMode }: {
-  data: Exploration; loading: boolean; onExplore: (node: Entity) => void; onMode: (mode: Mode) => void;
+function Workspace({
+  data,
+  loading,
+  onExplore,
+  onMode,
+  ragOpen,
+  onOpenRag,
+  onCloseRag,
+  onFocusEntityChange,
+  pendingCitation,
+  onConsumedCitation,
+}: {
+  data: Exploration;
+  loading: boolean;
+  onExplore: (node: Entity) => void;
+  onMode: (mode: Mode) => void;
+  ragOpen: boolean;
+  onOpenRag: (trigger?: HTMLElement | null) => void;
+  onCloseRag: () => void;
+  onFocusEntityChange: (entity?: Entity) => void;
+  pendingCitation: { citation: RagCitation; nonce: number } | null;
+  onConsumedCitation: () => void;
 }) {
   const scopeKey = `${data.root.key}/${data.mode}`;
   const [saved, setSaved] = useState(() => initial(scopeKey));
@@ -146,6 +257,7 @@ function Workspace({ data, loading, onExplore, onMode }: {
   const expansion = useRef<AbortController | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const resultsButton = useRef<HTMLButtonElement>(null);
+  const ragButton = useRef<HTMLButtonElement>(null);
   const previousScope = useRef(scopeKey);
   const current = saved.key === scopeKey ? saved : initial(scopeKey);
   const { node, edge, finding, proofNumber, isolated, pane, extra, pages, limit } = current;
@@ -166,6 +278,43 @@ function Workspace({ data, loading, onExplore, onMode }: {
     return () => expansion.current?.abort();
   }, [scopeKey]);
 
+  useEffect(() => {
+    onFocusEntityChange(node ?? data.root);
+  }, [node, data.root, onFocusEntityChange]);
+
+  useEffect(() => {
+    if (ragOpen && pane !== null) {
+      setSaved((old) => ({ ...(old.key === scopeKey ? old : initial(scopeKey)), pane: null }));
+    }
+  }, [ragOpen, pane, scopeKey]);
+
+  useEffect(() => {
+    if (!pendingCitation || pendingCitation.citation.rootKey !== data.root.key) return;
+    const { citation } = pendingCitation;
+    const allFindings = Object.values(data.groups).flat();
+    const matched = allFindings.find((item) => item?.entity.key === citation.target.key);
+    const citationEdgeKeys = citation.proof.edges.map((e) => e.key).join("|");
+    let proofIndex = 0;
+    if (matched) {
+      const idx = matched.proofs.findIndex((p) => p.edges.map((e) => e.key).join("|") === citationEdgeKeys);
+      proofIndex = idx >= 0 ? idx : 0;
+    }
+    const resolvedFinding: Finding = matched ?? {
+      entity: citation.target,
+      proofs: [citation.proof],
+    };
+    setSaved((old) => ({
+      ...(old.key === scopeKey ? old : initial(scopeKey)),
+      finding: resolvedFinding,
+      proofNumber: proofIndex,
+      node: undefined,
+      edge: undefined,
+      isolated: false,
+      pane: null,
+    }));
+    onConsumedCitation();
+  }, [pendingCitation, data, scopeKey, onConsumedCitation]);
+
   function update(patch: Partial<Interaction>) {
     setSaved((old) => ({ ...(old.key === scopeKey ? old : initial(scopeKey)), ...patch }));
   }
@@ -178,6 +327,7 @@ function Workspace({ data, loading, onExplore, onMode }: {
   function select(item: Selection) {
     rememberFocus();
     setOverlay(null);
+    onCloseRag();
     update("node" in item ? { node: item.node, edge: undefined, pane: "selection" } :
       { node: undefined, edge: item.edge, pane: "selection" });
   }
@@ -225,7 +375,7 @@ function Workspace({ data, loading, onExplore, onMode }: {
     <KnowledgeGraph data={graph} root={data.root} highlight={proof} selectedNode={node} selectedEdge={edge}
       onSelect={select} isolated={isolated} showEdges={edgeLabels} controls={controls} visible={!textView} />
     <AnimatePresence>
-      {textView && <motion.section className="network-text glass-surface" aria-label="Text graph view"
+      {textView && <motion.section className="network-text paper-surface" aria-label="Text graph view"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reveal}>
         <h2>Graph relationships</h2>
         <details>
@@ -243,9 +393,19 @@ function Workspace({ data, loading, onExplore, onMode }: {
       </motion.section>}
     </AnimatePresence>
     <div className="workspace-bottom">
-      <button type="button" className="network-results glass-surface" ref={resultsButton} aria-expanded={pane === "results"}
-        onClick={() => { if (pane === "results") closeInspector(); else { rememberFocus(); setOverlay(null); update({ pane: "results" }); } }}>
+      <button type="button" className="network-results paper-surface" ref={resultsButton} aria-expanded={pane === "results"}
+        onClick={() => {
+          if (pane === "results") closeInspector();
+          else { rememberFocus(); setOverlay(null); onCloseRag(); update({ pane: "results" }); }
+        }}>
         <Icon name="list" size={17} /> Results
+      </button>
+      <button type="button" className="rag-trigger" ref={ragButton} aria-expanded={ragOpen}
+        onClick={() => {
+          if (ragOpen) onCloseRag();
+          else { setOverlay(null); update({ pane: null }); onOpenRag(ragButton.current); }
+        }}>
+        <Icon name="message" size={17} /> Ask GraphRAG
       </button>
       <div className="network-count" aria-live="polite">
         {isolated ? `${shown.nodes.length} nodes in path` : `${baseShown} of ${data.graph.nodes.length} nodes`}
@@ -257,7 +417,7 @@ function Workspace({ data, loading, onExplore, onMode }: {
         Clear path
       </button>}
     </div>
-    <AnimatePresence>{overlay && <motion.aside className="network-popover glass-surface" key={overlay}
+    <AnimatePresence>{overlay && <motion.aside className="network-popover paper-surface" key={overlay}
       aria-label={overlay === "filter" ? "Graph filters" : "Graph legend"}
       initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={reveal}
       onKeyDown={(event) => { if (event.key === "Escape") setOverlay(null); }}>
@@ -280,9 +440,9 @@ function Workspace({ data, loading, onExplore, onMode }: {
     </motion.aside>}</AnimatePresence>
     {error && <p className="workspace-notice" role="alert">{error}</p>}
     <NetworkInspector data={data} nodes={graph.nodes} node={node} edge={edge} finding={finding} proof={proof}
-      pane={pane} onClose={closeInspector} onExplore={onExplore} expanding={Boolean(expanding)} onExpand={(anchor) => void expand(anchor)}
+      pane={ragOpen ? null : pane} onClose={closeInspector} onExplore={onExplore} expanding={Boolean(expanding)} onExpand={(anchor) => void expand(anchor)}
       moreNeighbors={node ? pages[node.key]?.more : undefined} onEdge={(item) => select({ edge: item })}
-      onPick={(result) => update({ finding: result, proofNumber: 0, node: undefined, edge: undefined, pane: "selection", isolated: false })}
+      onPick={(result) => { onCloseRag(); update({ finding: result, proofNumber: 0, node: undefined, edge: undefined, pane: "selection", isolated: false }); }}
       proofNumber={proofNumber} onProof={(index) => update({ proofNumber: index })} isolated={isolated}
       onIsolate={() => update({ isolated: !isolated })} />
   </>;

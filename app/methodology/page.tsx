@@ -15,11 +15,31 @@ export default function Methodology() {
         <p className="section-label">Methodology</p>
         <h1 className="display">Every connection<br /> has a reason.</h1>
         <p>IndusSeer connects O*NET work tasks, the CS2023 knowledge taxonomy, and the ITS Informatics curriculum. The explorer traces stored relationships in Neo4j and applies explicit rules to derive relevance.</p>
-        <Link className="inline-link" href="/explore?by=role">Follow a knowledge path <span aria-hidden="true">↗</span></Link>
+        <div className="method-intro-links">
+          <Link className="inline-link" href="/explore?by=role">Follow a knowledge path</Link>
+          <Link className="inline-link" href="/explore?by=role&panel=rag">Ask Neo4j GraphRAG</Link>
+        </div>
       </header>
       <section className="method-section" aria-labelledby="method-example">
         <h2 className="display" id="method-example">An example from the graph</h2>
         <LiveDemo />
+      </section>
+      <section className="method-section" aria-labelledby="method-graphrag">
+        <h2 className="display" id="method-graphrag">Neo4j Hybrid GraphRAG</h2>
+        <div className="policy-list">
+          <article>
+            <h3>1. Native Neo4j vector and full-text retrieval</h3>
+            <p>Node embeddings and Lucene full-text indexes live directly inside Neo4j without a separate vector database. Incoming Indonesian or English questions search entity names, Indonesian course titles, task statements, and descriptions in parallel.</p>
+          </article>
+          <article>
+            <h3>2. Reciprocal Rank Fusion (RRF) and proof traversal</h3>
+            <p>Vector hits, full-text matches, and any active graph focus node are combined via Reciprocal Rank Fusion into ranked anchor entities. From each anchor, Neo4j traverses stored edges using Rules R1, R2, and R3 in the active evidence mode.</p>
+          </article>
+          <article>
+            <h3>3. Grounded synthesis with clickable proof citations</h3>
+            <p>Answers are synthesized strictly from the retrieved proof chains and return verifiable citations with source links and exact graph paths that highlight directly on the interactive canvas.</p>
+          </article>
+        </div>
       </section>
       <section className="method-section" aria-labelledby="method-rules">
         <h2 className="display" id="method-rules">How relevance is inferred</h2>

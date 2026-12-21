@@ -30,18 +30,20 @@ export function CatalogSearch({ catalog, category, choose }: {
     setQuery("");
     setOpen(false);
     setActive(-1);
-    field.current?.blur();
   }
 
   return <div className="catalog-search" onBlur={(event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) { setOpen(false); setActive(-1); }
   }}>
-    <motion.div className="catalog-input glass-surface" animate={{ width: open ? "100%" : "92%" }} transition={reveal}>
+    <div className="catalog-input glass-surface">
       <Icon name="search" size={18} />
-      <input ref={field} type="search" role="combobox" aria-label="Search roles, courses and concepts" autoComplete="off"
+      <div className="catalog-field">
+      <label htmlFor={`${list}-field`}>Search the knowledge graph</label>
+      <input id={`${list}-field`} ref={field} type="search" role="combobox" autoComplete="off"
         aria-expanded={open} aria-controls={open ? list : undefined} aria-autocomplete="list"
         aria-activedescendant={open && active >= 0 && results[active] ? `${list}-${active}` : undefined}
-        value={query} placeholder="Search the knowledge graph" onFocus={() => setOpen(true)}
+        value={query} placeholder="Roles, courses, or concepts" onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         onChange={(event) => { setQuery(event.target.value); setTab("All"); setActive(-1); setOpen(true); }}
         onKeyDown={(event) => {
           if (event.key === "Escape") { setOpen(false); setActive(-1); return; }
@@ -56,10 +58,11 @@ export function CatalogSearch({ catalog, category, choose }: {
             pick(results[Math.max(active, 0)]);
           }
         }} />
+      </div>
       {query && <button type="button" aria-label="Clear search" className="graph-control" onClick={() => {
         setQuery(""); setActive(-1); field.current?.focus();
       }}><Icon name="close" size={15} /></button>}
-    </motion.div>
+    </div>
     <AnimatePresence>
       {open && <motion.div className="catalog-popover glass-surface" initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={reveal}>
@@ -70,13 +73,11 @@ export function CatalogSearch({ catalog, category, choose }: {
             }}>{kind === "All" ? "All" : catalogTypes[kind as InputKind]}</button>)}
         </div>
         <ul id={list} role="listbox" aria-label="Search results" className="catalog-options">
-          <AnimatePresence initial={false} mode="popLayout">
-            {results.map((node, index) => <motion.li key={node.key} id={`${list}-${index}`}
-              role="option" aria-selected={active === index} initial={{ opacity: .6 }} animate={{ opacity: 1 }} transition={reveal}
+          {results.map((node, index) => <li key={node.key} id={`${list}-${index}`}
+              role="option" aria-selected={active === index}
               onPointerDown={(event) => event.preventDefault()} onClick={() => pick(node)}>
               <span>{node.name}</span><small>{kindNames[node.kind]}</small>
-            </motion.li>)}
-          </AnimatePresence>
+            </li>)}
         </ul>
         {!catalog && <p className="catalog-message" role="status">Loading catalog…</p>}
         {catalog && !results.length && <p className="catalog-message" role="status">No matching entities.</p>}

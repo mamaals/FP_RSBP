@@ -15,6 +15,10 @@ const glyphs = {
   arrow: <path d="M5 12h13m-5-5 5 5-5 5"/>,
   chevron: <path d="m6 9 6 6 6-6"/>,
   graph: <><path d="m6 7 6 4m2 1 4-5m-5 7 4 4"/><circle cx="5" cy="6" r="2.2"/><circle cx="13" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="20" r="2.2"/></>,
+  message: <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H10l-4.5 4v-4H7.5A2.5 2.5 0 0 1 5 13.5z"/>,
+  book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2z"/></>,
+  layers: <><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></>,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5"/>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof glyphs;

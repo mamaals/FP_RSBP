@@ -66,17 +66,18 @@ export function NetworkInspector({ data, nodes, node, edge, finding, proof, proo
   useEffect(() => { if (pane) close.current?.focus({ preventScroll: true }); }, [pane]);
 
   return <AnimatePresence>{pane && <motion.aside className="network-inspector glass-surface" aria-label={pane === "results" ? "Inference results" : "Graph inspector"}
-    initial={{ opacity: 0, y: 13 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={spring}
+    initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: 12, transition: { duration: .17 } }} transition={{ y: spring, opacity: { duration: .19 } }}
     onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); onClose(); } }}>
     <div className="inspector-header">
       <span>{pane === "results" ? "Explore results" : kind}</span>
       <button type="button" ref={close} className="graph-control" aria-label="Close inspector" title="Close inspector" onClick={onClose}><Icon name="close" /></button>
     </div>
     <AnimatePresence initial={false} mode="wait">
-      {pane === "results" ? <motion.div key="results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reveal} className="inspector-content">
+      {pane === "results" ? <motion.div key="results" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: .11 } }} transition={reveal} className="inspector-content">
         <h2>Related entities</h2>
         <FindingList data={data} onPick={onPick} />
-      </motion.div> : <motion.div key={subjectKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reveal} className="inspector-content">
+      </motion.div> : <motion.div key={subjectKey} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: .11 } }} transition={reveal} className="inspector-content">
         <h2>{subject}</h2>
         {(description || conclusion) && <p className="inspector-summary">{description || conclusion}</p>}
         {node?.kind === "TechnicalTask" && !data.graph.edges.some((item) => item.type === "USES" && item.from === node.key) &&

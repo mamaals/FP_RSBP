@@ -29,7 +29,21 @@ Use Node.js 22.18 or later and the existing Docker Compose setup.
    npm run dev
    ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page, `/explore?by=role` for the workspace, and `/methodology` for the evidence rules and sources. `npm test` runs the reasoning and retrieval unit tests. `npm run test:integration` verifies the sample snapshot over Bolt. Run `npm run typecheck` and `npm run build` before deploying.
+Open [http://localhost:3000](http://localhost:3000) for the landing page, `/explore?by=role` for the workspace, `/explore?by=role&panel=rag` for Neo4j GraphRAG, and `/methodology` for the evidence rules and sources. `npm test` runs the reasoning, retrieval, and GraphRAG unit tests. `npm run test:integration` verifies the sample snapshot over Bolt. Run `npm run typecheck` and `npm run build` before deploying.
+
+## Neo4j Hybrid GraphRAG
+
+IndusSeer implements Hybrid GraphRAG directly inside Neo4j using native Vector Indexes (`indusseer_entity_vec`) and Full-Text Indexes (`indusseer_entity_ft`) without requiring a separate vector database.
+
+1. Index all `:IndusSeerFull` nodes and create the native Neo4j indexes:
+
+   ```sh
+   npm run rag:index
+   ```
+
+2. By default (`RAG_PROVIDER=local` or when no external API key is set), indexing uses deterministic 256-dimensional bilingual (Indonesian and English) embeddings and grounded synthesis directly from verified Neo4j proof paths (Rules R1 to R3).
+3. To enable LLM synthesis and neural embeddings, configure `.env.local` using `.env.example` with one of `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OLLAMA_BASE_URL`, then re-run `npm run rag:index`.
+4. Query `/api/rag` (`GET` for index status, `POST` with `{ question, mode, focusKey }`) or open **Ask GraphRAG** inside `/explore`. Every citation highlights its exact verified proof chain on the interactive Cytoscape graph.
 
 ## Demo
 
