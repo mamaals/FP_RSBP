@@ -12,6 +12,7 @@ export type EmbeddingResult = {
   dimensions: number;
   provider: RagProviderName;
   model: string;
+  failureReason?: string;
 };
 
 const LOCAL_EMBEDDING_MODEL = "local-bilingual-hash-256";
@@ -117,57 +118,38 @@ const BILINGUAL_TOKEN_MAP: Record<string, string[]> = {
   perangkat: ["software", "hardware"],
 };
 
-export function resolveProviders(): ResolvedProviders {
-  const explicit = process.env.RAG_PROVIDER?.trim().toLowerCase();
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const openaiKey = process.env.OPENAI_API_KEY?.trim();
-  const ollamaUrl = process.env.OLLAMA_BASE_URL?.trim();
-
-  if (explicit === "local") {
-    return {
-      embeddingProvider: "local",
-      synthesizerProvider: "local",
-      embeddingModel: LOCAL_EMBEDDING_MODEL,
-      synthesizerModel: LOCAL_SYNTHESIZER_MODEL,
-    };
-  }
-
-  const useGemini = (explicit === "gemini" || (!explicit && Boolean(geminiKey))) && Boolean(geminiKey);
-  if (useGemini) {
-    return {
-      embeddingProvider: "gemini",
-      synthesizerProvider: "gemini",
-      embeddingModel: process.env.GEMINI_EMBEDDING_MODEL?.trim() || "gemini-embedding-001",
-      synthesizerModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
-    };
-  }
-
-  const useOpenai = (explicit === "openai" || (!explicit && Boolean(openaiKey))) && Boolean(openaiKey);
-  if (useOpenai) {
-    return {
-      embeddingProvider: "openai",
-      synthesizerProvider: "openai",
-      embeddingModel: "text-embedding-3-small",
-      synthesizerModel: "gpt-4o-mini",
-    };
-  }
-
-  const useOllama = (explicit === "ollama" || (!explicit && Boolean(ollamaUrl))) && Boolean(ollamaUrl);
-  if (useOllama) {
-    return {
-      embeddingProvider: "ollama",
-      synthesizerProvider: "ollama",
-      embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL?.trim() || "nomic-embed-text",
-      synthesizerModel: process.env.OLLAMA_MODEL?.trim() || "llama3.2",
-    };
-  }
-
-  return {
-    embeddingProvider: "local",
-    synthesizerProvider: "local",
-    embeddingModel: LOCAL_EMBEDDING_MODEL,
-    synthesizerModel: LOCAL_SYNTHESIZER_MODEL,
+export function resolveProviders(env: Record<string, string | undefined> = process.env): ResolvedProviders {
+  const configured = env.RAG_PROVIDER?.trim().toLowerCase();
+  const available = (name: string | undefined): RagProviderName => {
+    if (name === "gemini" && env.GEMINI_API_KEY?.trim()) return "gemini";
+    if (name === "openai" && env.OPENAI_API_KEY?.trim()) return "openai";
+    if (name === "ollama" && env.OLLAMA_BASE_URL?.trim()) return "ollama";
+    return "local";
   };
+  const inherited = configured ? available(configured) :
+    env.GEMINI_API_KEY?.trim() ? "gemini" :
+    env.OPENAI_API_KEY?.trim() ? "openai" :
+    env.OLLAMA_BASE_URL?.trim() ? "ollama" : "local";
+  // The old RAG_PROVIDER remains the shared default; either stage can override it.
+  const embeddingProvider = env.RAG_EMBEDDING_PROVIDER?.trim()
+    ? available(env.RAG_EMBEDDING_PROVIDER.trim().toLowerCase()) : inherited;
+  const synthesizerProvider = env.RAG_SYNTHESIZER_PROVIDER?.trim()
+    ? available(env.RAG_SYNTHESIZER_PROVIDER.trim().toLowerCase()) : inherited;
+  const embeddingModels: Record<RagProviderName, string> = {
+    local: LOCAL_EMBEDDING_MODEL,
+    gemini: env.GEMINI_EMBEDDING_MODEL?.trim() || "gemini-embedding-001",
+    openai: "text-embedding-3-small",
+    ollama: env.OLLAMA_EMBEDDING_MODEL?.trim() || "nomic-embed-text",
+  };
+  const synthesizerModels: Record<RagProviderName, string> = {
+    local: LOCAL_SYNTHESIZER_MODEL,
+    gemini: env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
+    openai: "gpt-4o-mini",
+    ollama: env.OLLAMA_MODEL?.trim() || "llama3.2",
+  };
+  return { embeddingProvider, synthesizerProvider,
+    embeddingModel: embeddingModels[embeddingProvider],
+    synthesizerModel: synthesizerModels[synthesizerProvider] };
 }
 
 function normalizeText(text: string): string {
@@ -279,7 +261,18 @@ function isNumberArray(value: unknown): value is number[] {
   return Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === "number" && Number.isFinite(item));
 }
 
-export async function embedText(text: string): Promise<EmbeddingResult> {
+class EmbeddingRequestError extends Error {}
+
+function checkResponse(response: Response, provider: RagProviderName) {
+  if (response.ok) return;
+  const hint = response.status === 429 ? " (rate limit or quota)" :
+    response.status === 401 || response.status === 403 ? " (check API access and credentials)" :
+    response.status === 400 || response.status === 404 ? " (check model and request configuration)" :
+    response.status >= 500 ? " (provider unavailable)" : "";
+  throw new EmbeddingRequestError(`${provider} embedding HTTP ${response.status}${hint}.`);
+}
+
+export async function embedText(text: string, options: { strict?: boolean } = {}): Promise<EmbeddingResult> {
   const providers = resolveProviders();
   const trimmed = text.trim();
 
@@ -293,6 +286,7 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
     };
   }
 
+  let failureReason: string | undefined;
   try {
     if (providers.embeddingProvider === "gemini") {
       const apiKey = process.env.GEMINI_API_KEY?.trim() ?? "";
@@ -307,6 +301,7 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
         }),
         signal: AbortSignal.timeout(10_000),
       });
+      checkResponse(response, providers.embeddingProvider);
       if (response.ok) {
         const data = (await response.json()) as { embedding?: { values?: unknown } };
         if (isNumberArray(data.embedding?.values)) {
@@ -333,6 +328,7 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
         }),
         signal: AbortSignal.timeout(10_000),
       });
+      checkResponse(response, providers.embeddingProvider);
       if (response.ok) {
         const data = (await response.json()) as { data?: Array<{ embedding?: unknown }> };
         const vec = data.data?.[0]?.embedding;
@@ -356,6 +352,7 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
         }),
         signal: AbortSignal.timeout(10_000),
       });
+      checkResponse(response, providers.embeddingProvider);
       if (response.ok) {
         const data = (await response.json()) as { embedding?: unknown };
         if (isNumberArray(data.embedding)) {
@@ -368,8 +365,11 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
         }
       }
     }
-  } catch {
-    // Fall back cleanly to local deterministic bilingual embeddings.
+    throw new EmbeddingRequestError(`${providers.embeddingProvider} returned an invalid embedding vector.`);
+  } catch (error) {
+    failureReason = error instanceof EmbeddingRequestError ? error.message :
+      `${providers.embeddingProvider} embedding request failed (network, timeout or malformed response).`;
+    if (options.strict) throw new Error(failureReason);
   }
 
   const vector = localEmbed(trimmed, DEFAULT_DIMENSIONS);
@@ -378,5 +378,7 @@ export async function embedText(text: string): Promise<EmbeddingResult> {
     dimensions: vector.length,
     provider: "local",
     model: LOCAL_EMBEDDING_MODEL,
+    failureReason,
   };
 }
+

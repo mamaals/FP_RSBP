@@ -90,13 +90,19 @@ async function main() {
 
     const embeddedRows: Array<{ key: string; text: string; embedding: number[]; provider: string; model: string }> = [];
     let dimensions = 256;
-    const embedBatchSize = 16;
+    const defaultConcurrency = providers.embeddingProvider === "local" ? 16 : 2;
+    const requestedConcurrency = Number(process.env.RAG_INDEX_CONCURRENCY ?? defaultConcurrency);
+    const embedBatchSize = Number.isInteger(requestedConcurrency) && requestedConcurrency >= 1 && requestedConcurrency <= 16
+      ? requestedConcurrency : defaultConcurrency;
+    console.log(`[rag:index] Embedding concurrency: ${embedBatchSize}`);
 
     for (let i = 0; i < inputs.length; i += embedBatchSize) {
       const batch = inputs.slice(i, i + embedBatchSize);
       const results = await Promise.all(
         batch.map(async (item) => {
-          const result = await embedText(item.text);
+          const result = await embedText(item.text, { strict: true }).catch(error => {
+            throw new Error(`Node ${item.key}: ${error instanceof Error ? error.message : "Embedding failed."} No embeddings written. Configure a local embedding provider or resolve the API issue before retrying.`);
+          });
           if (result.provider !== providers.embeddingProvider || result.model !== providers.embeddingModel) {
             throw new Error("Embedding provider failed or changed. No embeddings written; fix provider or explicitly select local and rerun.");
           }

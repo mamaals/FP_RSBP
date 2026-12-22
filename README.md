@@ -42,7 +42,19 @@ IndusSeer implements Hybrid GraphRAG directly inside Neo4j using native Vector I
    ```
 
 2. By default (`RAG_PROVIDER=local` or when no external API key is set), indexing uses deterministic 256-dimensional bilingual (Indonesian and English) embeddings and grounded synthesis directly from verified Neo4j proof paths (Rules R1 to R3).
-3. To enable LLM synthesis and neural embeddings, configure `.env.local` using `.env.example` with one of `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OLLAMA_BASE_URL`, then re-run `npm run rag:index`.
+3. For the MVP, keep local embeddings and enable Gemini **only for answer synthesis**. Edit your existing `.env` or `.env.local` (do not expose the API key):
+
+   ```dotenv
+   RAG_PROVIDER=local
+   RAG_EMBEDDING_PROVIDER=local
+   RAG_SYNTHESIZER_PROVIDER=gemini
+   GEMINI_API_KEY=your_key
+   GEMINI_MODEL=gemini-2.5-flash
+   ```
+
+   Run `npm run rag:index` with these settings to ensure the stored vectors use the local 256-dimensional model and include provider provenance. No external embedding requests are made in this mode; Gemini is called only for synthesis when a proof exists. Other providers can be selected separately with the same two settings. The shared `RAG_PROVIDER` remains supported.
+
+   If you explicitly select external embeddings, indexing uses a smaller concurrent batch by default (`RAG_INDEX_CONCURRENCY=2` can override it). Provider errors report the HTTP status without logging credentials. An embedding failure aborts before writing any embeddings to Neo4j. Reindex only when the embedding provider/model or dataset changes, not when merely switching the synthesizer.
 4. Query `/api/rag` (`GET` for index status, `POST` with `{ question, mode, focusKey?, contextKey? }`) or open **Ask GraphRAG** inside `/explore`. Every citation can highlight its exact graph path; exploratory mode may include unreviewed mappings.
 
 ### Refined answer pipeline

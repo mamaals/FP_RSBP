@@ -650,7 +650,7 @@ export async function askGraphRag(query: RagQuery, request: RagRequest): Promise
   const search = subjectText(question);
   const embeddingResult = await embedText(search || question);
   if (providers.embeddingProvider !== "local" && embeddingResult.provider === "local") {
-    fallbackReasons.push(`Embedding provider ${providers.embeddingProvider} unavailable; used local bilingual embeddings.`);
+    fallbackReasons.push(`${embeddingResult.failureReason ?? `Embedding provider ${providers.embeddingProvider} unavailable.`} Used local bilingual embeddings.`);
   }
 
   let indexMode: "neo4j-native" | "fallback-scan" = "fallback-scan";
