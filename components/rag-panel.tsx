@@ -117,6 +117,8 @@ export function RagPanel({
   const [response, setResponse] = useState<RagResponse | null>(null);
   const [status, setStatus] = useState<RagStatus | null>(null);
   const [statusError, setStatusError] = useState(false);
+  const [useGraphFocus, setUseGraphFocus] = useState(false);
+  const contextRef = useRef<string | undefined>(undefined);
 
   const inputId = useId();
   const modeId = useId();
@@ -141,7 +143,8 @@ export function RagPanel({
       const payload: RagRequest = {
         question: trimmed,
         mode: queryMode,
-        ...(focusEntity ? { focusKey: focusEntity.key } : {}),
+        ...(focusEntity && useGraphFocus ? { focusKey: focusEntity.key } : {}),
+        ...(contextRef.current ? { contextKey: contextRef.current } : {}),
       };
 
       try {
@@ -158,6 +161,7 @@ export function RagPanel({
         const data = (await res.json()) as RagResponse;
         if (!controller.signal.aborted) {
           setResponse(data);
+          contextRef.current = data.citations.length ? data.recommendedRoot?.key : undefined;
         }
       } catch (err) {
         if (!controller.signal.aborted) {
@@ -169,7 +173,7 @@ export function RagPanel({
         }
       }
     },
-    [focusEntity],
+    [focusEntity, useGraphFocus],
   );
 
   useEffect(() => {
@@ -212,10 +216,7 @@ export function RagPanel({
 
   if (!open) return null;
 
-  const paragraphs = (response?.answer ?? "")
-    .split(/\n{2,}/)
-    .map((part) => part.trim())
-    .filter(Boolean);
+
 
   return (
     <aside
@@ -262,9 +263,10 @@ export function RagPanel({
         {!status && statusError && <p className="rag-index-status muted">Index telemetry pending query</p>}
 
         {focusEntity && (
-          <p className="rag-context-chip">
-            Active graph focus: <strong>{focusEntity.name}</strong> ({kindNames[focusEntity.kind]})
-          </p>
+          <label className="rag-context-chip">
+            <input type="checkbox" checked={useGraphFocus} onChange={event => setUseGraphFocus(event.target.checked)} />
+            Use selected node: <strong>{focusEntity.name}</strong>
+          </label>
         )}
 
         <form
@@ -367,10 +369,30 @@ export function RagPanel({
               <span>{response.mode === "filtered" ? "Evidence-filtered" : "All records"}</span>
             </div>
 
-            <div className="rag-answer-prose">
-              {paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
+            <div className="rag-answer-prose rag-structured-answer">
+              <p>{response.presentation.summary}</p>
+              {response.presentation.sections.map(section => (
+                <section key={section.heading} className="rag-result-section">
+                  <h3>{section.heading}</h3>
+                  <ol className="rag-result-list">
+                    {section.items.map(item => {
+                      const citation = response.citations.find(c => c.id === item.citationId);
+                      return <li key={item.citationId}>
+                        <strong>{item.title}</strong>
+                        <p>{item.explanation}</p>
+                        {citation && <button type="button" className="text-action" onClick={() => onFocusCitation(citation)}>
+                          {response.language === "id" ? "Lihat bukti di graf" : "View proof on graph"} <Icon name="arrow" size={14} />
+                        </button>}
+                      </li>;
+                    })}
+                  </ol>
+                </section>
               ))}
+              {response.presentation.note && <p className="rag-answer-note">{response.presentation.note}</p>}
+              {contextRef.current && <button type="button" className="text-action"
+                onClick={() => { contextRef.current = undefined; setResponse(null); setQuestion(""); setSubmittedQuestion(""); }}>
+                {response.language === "id" ? "Mulai pertanyaan baru" : "Start a new question"}
+              </button>}
             </div>
 
             <details className="rag-telemetry">
@@ -394,7 +416,7 @@ export function RagPanel({
                   <dd>{response.telemetry.fusedAnchors}</dd>
                 </div>
                 <div>
-                  <dt>Verified proofs</dt>
+                  <dt>Selected proofs</dt>
                   <dd>{response.telemetry.proofCount}</dd>
                 </div>
                 <div>
@@ -420,8 +442,8 @@ export function RagPanel({
             </details>
 
             {response.anchors.length > 0 && (
-              <section className="rag-section" aria-label="Matched entities">
-                <h3>Matched entities ({response.anchors.length})</h3>
+              <details className="rag-section rag-telemetry" aria-label="Matched entities">
+                <summary>Matched entities ({response.anchors.length})</summary>
                 <ul className="rag-anchor-list">
                   {response.anchors.map((anchor) => {
                     const explorable = canExploreEntity(anchor.entity);
@@ -450,11 +472,11 @@ export function RagPanel({
                     );
                   })}
                 </ul>
-              </section>
+              </details>
             )}
 
-            <section className="rag-section" aria-label="Cited proof paths">
-              <h3>Cited proof paths ({response.citations.length})</h3>
+            <details className="rag-section rag-telemetry" aria-label="Cited proof paths">
+              <summary>{response.language === "id" ? "Sumber dan jalur bukti" : "Sources and proof paths"} ({response.citations.length})</summary>
               {response.citations.length === 0 ? (
                 <div className="rag-empty-citations">
                   <p className="muted">No multi-hop proof chains matched in {response.mode === "filtered" ? "Evidence-filtered" : "All records"} mode.</p>
@@ -491,6 +513,16 @@ export function RagPanel({
                         </div>
                       </div>
                       <p className="rag-citation-summary">{citation.summary}</p>
+                      {citation.proof.edges.filter(edge => edge.type === "USES" || edge.type === "COVERS").map(edge => (
+                        <p key={edge.key} className="rag-evidence-detail">
+                          <strong>{edge.type}</strong>{": "}
+                          {[edge.properties.audit_verdict, edge.properties.coverage_status, edge.properties.source_name,
+                            edge.properties.source_page ? `p. ${edge.properties.source_page}` : undefined,
+                            edge.properties.section].filter(Boolean).join(" · ")}
+                          {edge.properties.syllabus_evidence && <span>{String(edge.properties.syllabus_evidence)}</span>}
+                          {edge.properties.scope_caveat && <span>{String(edge.properties.scope_caveat)}</span>}
+                        </p>
+                      ))}
                       {citation.evidenceSources.length > 0 && (
                         <div className="rag-citation-links">
                           {citation.evidenceSources.map((src) => (
@@ -512,10 +544,11 @@ export function RagPanel({
                   ))}
                 </ul>
               )}
-            </section>
+            </details>
           </div>
         )}
       </div>
     </aside>
   );
 }
+

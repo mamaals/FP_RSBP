@@ -15,7 +15,7 @@ function entity(row: NodeRow): Entity {
   const { graph_key, id, name, ...properties } = row.properties;
   const kind = kinds.find((candidate) => row.labels.includes(candidate));
   if (!kind || !graph_key || !id || !name) throw new Error("Invalid IndusSeer entity.");
-  return { key: String(graph_key), id: String(id), name: String(name), kind, properties };
+  return { key: String(graph_key), id: String(id), name: String(name), kind, properties: Object.fromEntries(Object.entries(properties).filter(([key]) => !key.startsWith("rag_"))) };
 }
 
 function path(raw: { nodes: NodeRow[]; edges: EdgeRow[] }): FactPath {
@@ -94,3 +94,4 @@ export async function getNeighborhood(query: Query, key: string, mode: Mode, off
   const limit = 20;
   return { paths: neighbors.slice(offset, offset + limit), hasMore: offset + limit < neighbors.length };
 }
+

@@ -139,6 +139,8 @@ test("askGraphRag runs native Neo4j hybrid search, proof expansion (R1/R2/R3), a
     if (cypher === ragQueries.indexedCount) {
       return [record({ total: 100, indexed: 100 })];
     }
+    if (cypher === ragQueries.compatibleCount) return [record({ compatible: 100 })];
+    if (cypher === ragQueries.entityNames) return [roleDb, taskDb, conceptRelDb, conceptQueryOpt, courseDb, courseGraphics].map(entity => record(nodeRow(entity)));
     if (cypher === ragQueries.vectorSearch) {
       return [
         record({ ...nodeRow(roleDb), score: 0.91 }),
@@ -196,6 +198,11 @@ test("askGraphRag runs native Neo4j hybrid search, proof expansion (R1/R2/R3), a
   equal(filteredRes.telemetry.indexMode, "neo4j-native");
   equal(filteredRes.recommendedRoot?.key, roleDb.key);
   ok(filteredRes.citations.some((c) => c.target.key === courseDb.key && c.rules.includes("R3")));
+  equal(filteredRes.intent, "courses");
+  ok(filteredRes.citations.every(c => c.target.kind === "Course"));
+  ok(filteredRes.presentation.sections.every(section => section.items.every(item => filteredRes.citations.some(c => c.id === item.citationId))));
+  const followup = await askGraphRag(mockQuery, { question: "Terus matkul apa?", contextKey: roleDb.key });
+  equal(followup.recommendedRoot?.key, roleDb.key);
   ok(!filteredRes.citations.some((c) => c.target.key === courseGraphics.key), "Inferred course must be excluded in filtered mode");
   ok(!filteredRes.answer.includes("\u2014"), "Answer must not contain em dashes");
 
@@ -308,3 +315,4 @@ test("getRagStatus reports index readiness, counts, and default local providers"
     else process.env.RAG_PROVIDER = prevProvider;
   }
 });
+
