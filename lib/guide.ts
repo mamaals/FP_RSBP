@@ -21,6 +21,7 @@ export const rules: Record<Rule, { name: string; formula: string }> = {
 };
 
 export const modeDescriptions = {
-  filtered: "Requires sourced concept mappings and explicit or close syllabus matches.",
-  exploratory: "Includes disputed, inferred and unreviewed mappings in the selected subgraph.",
+  filtered: "Only mappings that pass source and syllabus evidence checks.",
+  exploratory: "Includes inferred, disputed and unreviewed mappings too.",
 };
+

@@ -7,6 +7,7 @@ import type { Entity, Mode } from "../lib/model.ts";
 import { kindNames } from "../lib/model.ts";
 import type { RagCitation, RagRequest, RagResponse, RagStatus } from "../lib/rag-types.ts";
 import { Icon } from "./icon";
+import { EvidenceModeControl } from "./evidence-mode";
 
 const STARTER_QUESTIONS = [
   "Mata kuliah apa yang paling relevan untuk Database Architects?",
@@ -25,7 +26,6 @@ export function LandingRagLauncher() {
   const [question, setQuestion] = useState("");
   const [mode, setMode] = useState<Mode>("filtered");
   const inputId = useId();
-  const modeId = useId();
 
   function launch(text: string) {
     const trimmed = text.trim();
@@ -63,13 +63,7 @@ export function LandingRagLauncher() {
           }}
         />
         <div className="rag-launcher-controls">
-          <div className="rag-mode-field">
-            <label htmlFor={modeId}>Evidence scope</label>
-            <select id={modeId} value={mode} onChange={(event) => setMode(event.target.value as Mode)}>
-              <option value="filtered">Evidence-filtered</option>
-              <option value="exploratory">All records</option>
-            </select>
-          </div>
+          <EvidenceModeControl mode={mode} onMode={setMode} />
           <button type="submit" className="network-action" disabled={!question.trim()}>
             <Icon name="message" size={16} />
             <span>Ask the knowledge graph</span>
@@ -121,7 +115,6 @@ export function RagPanel({
   const contextRef = useRef<string | undefined>(undefined);
 
   const inputId = useId();
-  const modeId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const activeQuery = useRef<AbortController | null>(null);
@@ -292,24 +285,10 @@ export function RagPanel({
             }}
           />
           <div className="rag-form-actions">
-            <label className="rag-mode-inline" htmlFor={modeId}>
-              <span>Evidence</span>
-              <select
-                id={modeId}
-                value={mode}
-                disabled={loading}
-                onChange={(event) => {
-                  const nextMode = event.target.value as Mode;
-                  onMode(nextMode);
-                  if (submittedQuestion) {
-                    void submitQuestion(submittedQuestion, nextMode);
-                  }
-                }}
-              >
-                <option value="filtered">Evidence-filtered</option>
-                <option value="exploratory">All records</option>
-              </select>
-            </label>
+            <EvidenceModeControl mode={mode} disabled={loading} onMode={nextMode => {
+              onMode(nextMode);
+              if (submittedQuestion) void submitQuestion(submittedQuestion, nextMode);
+            }} />
             <button type="submit" className="network-action" disabled={loading || !question.trim()}>
               {loading ? "Searching..." : "Ask the graph"}
             </button>

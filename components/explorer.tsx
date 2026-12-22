@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { Catalog, Entity, Exploration, FactPath, Finding, InputKind, Mode, Relation } from "../lib/model.ts";
 import { kinds, kindNames } from "../lib/model.ts";
 import type { RagCitation } from "../lib/rag-types.ts";
-import { example, modeDescriptions } from "../lib/guide.ts";
+import { example } from "../lib/guide.ts";
 import { graphWindow, mergeGraph } from "../lib/subgraph.ts";
 import { reveal } from "../lib/transitions";
 import { CatalogSearch, catalogTypes } from "./catalog-search";
@@ -13,6 +13,7 @@ import { statement } from "./evidence";
 import { GraphControl, KnowledgeGraph } from "./graph";
 import type { Selection } from "./graph";
 import { Icon } from "./icon";
+import { EvidenceModeControl } from "./evidence-mode";
 import { NetworkInspector } from "./network-inspector";
 import { RagPanel } from "./rag-panel";
 import { SiteNav } from "./site";
@@ -426,12 +427,7 @@ function Workspace({
         <GraphControl icon="close" label="Close graph menu" onClick={() => setOverlay(null)} />
       </div>
       {overlay === "filter" ? <>
-        <label className="network-select">Evidence mode<select value={data.mode} aria-describedby="network-mode-note"
-          disabled={loading} onChange={(event) => onMode(event.target.value as Mode)}>
-          <option value="filtered">Evidence-filtered</option>
-          <option value="exploratory">All records</option>
-        </select></label>
-        <p id="network-mode-note">{modeDescriptions[data.mode]}</p>
+        <EvidenceModeControl mode={data.mode} disabled={loading} onMode={onMode} />
         <label className="network-checkbox"><input type="checkbox" checked={edgeLabels}
           onChange={(event) => setEdgeLabels(event.target.checked)} /> Show relationship labels</label>
       </> : <ul className="network-legend">
@@ -447,3 +443,4 @@ function Workspace({
       onIsolate={() => update({ isolated: !isolated })} />
   </>;
 }
+
