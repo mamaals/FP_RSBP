@@ -20,7 +20,7 @@ export function understandQuestion(question: string): QueryPlan {
   if (/\b(mau (bikin|buat|membuat)|ingin (bikin|buat|membuat)|proyek|project|build (a|an)|develop (a|an))\b/.test(text)) intent = "project";
   else {
     const inquiries: Array<[RagIntent, RegExp]> = [
-      ["courses", /\b(mata kuliah|matkul|matakuliah|courses?)\b/],
+      ["courses", /\b(mata kuliah|matkul|matakuliah|kuliah|courses?)\b/],
       ["concepts", /\b(konsep|materi|concepts?|topics?)\b/],
       ["roles", /\b(profesi|pekerjaan|karier|karir|roles?|jobs?|careers?|occupations?|siapa|who)\b/],
       ["tasks", /\b(tugas|aktivitas|tasks?|responsibilities|activities)\b/],
@@ -37,7 +37,7 @@ export function understandQuestion(question: string): QueryPlan {
   return { intent, targets: kindsByIntent[intent], followUp };
 }
 
-function canonical(text: string): string {
+export function canonical(text: string): string {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .split(/\s+/).map((token) => token.length > 4 && token.endsWith("s") && !token.endsWith("ss") ? token.slice(0, -1) : token).join(" ");
 }
@@ -58,6 +58,6 @@ export function namedEntities(question: string, entities: Entity[]): Entity[] {
 
 export function subjectText(question: string): string {
   return question.toLowerCase()
-    .replace(/\b(mata kuliah|matkul|matakuliah|courses?|concepts?|konsep|materi|roles?|profesi|pekerjaan|tasks?|tugas|karier|karir|apa|apakah|saja|yang|untuk|relevan|terkait|paling|belajar|dipelajari|pelajari|sebutkan|rekomendasi|harus|perlu|menjadi|jadi|ingin|mau|bikin|buat|gw|gue|aku|saya|lu|kamu|what|which|who|how|should|can|do|are|is|for|to|learn|recommend|related|relevant|become|list|show|the|a|an|and|dan|dengan|terus|lalu|dulu|ini|itu|tersebut|those|these|them|of|in|use|uses|used|dipakai|digunakan)\b/g, " ")
+    .replace(/\b(mata kuliah|matkul|matakuliah|kuliah|courses?|concepts?|konsep|materi|roles?|profesi|pekerjaan|tasks?|tugas|karier|karir|apa|apakah|saja|yang|untuk|relevan|terkait|paling|belajar|dipelajari|pelajari|sebutkan|rekomendasi|harus|perlu|menjadi|jadi|ingin|mau|bikin|buat|gw|gue|aku|saya|lu|kamu|what|which|who|how|should|can|do|are|is|for|to|learn|recommend|related|relevant|become|list|show|the|a|an|and|dan|dengan|terus|lalu|dulu|ini|itu|tersebut|those|these|them|of|in|use|uses|used|dipakai|digunakan|di|bidang|minat|tertarik|interested|interest|want|be|take|study|i|my|sebagai|tentang|mengenai|berkaitan|dari|pada|kalau|kalo|bekerja|kerja)\b/g, " ")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
 }

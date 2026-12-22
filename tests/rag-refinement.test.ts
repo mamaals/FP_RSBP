@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { equal, deepEqual, ok } from "node:assert/strict";
 import { namedEntities, subjectText, understandQuestion } from "../lib/rag-intent.ts";
+import { parseEntitySelection, resolveEntityNames } from "../lib/rag-entity-link.ts";
 import { applyModelExplanations, buildPresentation } from "../lib/rag-answer.ts";
 import { askGraphRag } from "../lib/rag.ts";
 import { ragQueries } from "../lib/rag-queries.ts";
@@ -66,4 +67,90 @@ test("exploratory response distinguishes evidence policy and avoids claiming a v
   const result = buildPresentation({language:"id",mode:"exploratory",intent:"project",citations:[]});
   equal(result.sections.length,0);
   ok(result.summary.includes("Belum ditemukan"));
+});
+
+
+test("entity linking resolves career aliases and typographical errors against actual catalog labels", () => {
+  const scientist: Entity = { key: "Role:15-2051.00", id: "15-2051.00", kind: "Role", name: "Data Scientists", properties: {} };
+  const course: Entity = { key: "Course:C", id: "C", kind: "Course", name: "Database Management", properties: { name_id: "Manajemen Basis Data" } };
+  const catalog = [scientist, role, course, generic, cidr];
+  for (const [query, method, expected] of [
+    ["Mata kuliah apa yang paling relevan untuk Data Science?", "alias", scientist],
+    ["Mata kuliah apa yang paling relevan untuk Data Scienctics?", "fuzzy", scientist],
+    ["Mata kuliah apa untuk Data Scientist?", "exact", scientist],
+    ["Kuliah buat ilmu data?", "alias", scientist],
+    ["Mata kuliah untuk Databse Archtects?", "fuzzy", role],
+    ["Konsep apa yang dipelajari di Database Managment?", "fuzzy", course],
+    ["Which roles use CIDR?", "exact", cidr],
+  ] as const) {
+    const resolution = resolveEntityNames(query, catalog, understandQuestion(query));
+    equal(resolution.method, method, query);
+    deepEqual(resolution.entities.map(e => e.key), [expected.key], query);
+  }
+  const unknown = "Mata kuliah untuk Data Blargles?";
+  equal(resolveEntityNames(unknown, catalog, understandQuestion(unknown)).method, "unresolved");
+  const absent = "Mata kuliah apa untuk Data Science?";
+  equal(resolveEntityNames(absent, [role], understandQuestion(absent)).method, "unresolved");
+});
+
+test("ambiguous typos request clarification rather than traversing arbitrary roots", async () => {
+  const first: Entity = { ...generic, key: "Concept:M1", name: "Data Miner" };
+  const second: Entity = { ...generic, key: "Concept:M2", name: "Data Mines" };
+  const question = "Mata kuliah apa untuk Data Minet?";
+  const entities = [first, second];
+  const resolved = resolveEntityNames(question, entities, understandQuestion(question));
+  equal(resolved.method, "ambiguous");
+  equal(resolved.alternatives.length, 2);
+  equal(parseEntitySelection('{"key":"fake"}', entities), undefined);
+  equal(parseEntitySelection('{"key":null}', entities), null);
+  equal(parseEntitySelection(JSON.stringify({ key: first.key }), entities)?.key, first.key);
+  const response = await askGraphRag(async cypher => {
+    if (cypher === ragQueries.entityNames || cypher === ragQueries.allEntities) return entities.map(e => row(e));
+    return [];
+  }, { question });
+  equal(response.telemetry.entityResolution.method, "ambiguous");
+  equal(response.citations.length, 0);
+  ok(response.presentation.note?.includes("Data Miner"));
+});
+
+test("optional LLM disambiguation is constrained to catalog keys", async t => {
+  const envNames = ["RAG_PROVIDER", "RAG_EMBEDDING_PROVIDER", "RAG_SYNTHESIZER_PROVIDER", "GEMINI_API_KEY"] as const;
+  const previous = Object.fromEntries(envNames.map(name => [name, process.env[name]]));
+  t.after(() => { for (const name of envNames) {
+    if (previous[name] === undefined) delete process.env[name];
+    else process.env[name] = previous[name];
+  } });
+  process.env.RAG_PROVIDER = "local";
+  process.env.RAG_EMBEDDING_PROVIDER = "local";
+  process.env.RAG_SYNTHESIZER_PROVIDER = "gemini";
+  process.env.GEMINI_API_KEY = "fixture-key";
+  const first: Entity = { ...generic, key: "Concept:M1", name: "Data Miner" };
+  const second: Entity = { ...generic, key: "Concept:M2", name: "Data Mines" };
+  let answer: string | null = first.key;
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    calls++;
+    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ key: answer }) }] } }] });
+  });
+  const query = async (cypher: string) => {
+    if (cypher === ragQueries.entityNames || cypher === ragQueries.allEntities) return [first, second, role].map(e => row(e));
+    return [];
+  };
+  const question = "Mata kuliah apa untuk Data Minet?";
+  const valid = await askGraphRag(query, { question });
+  equal(valid.telemetry.entityResolution.method, "model");
+  equal(valid.telemetry.entityResolution.entities[0]?.key, first.key);
+  equal(calls, 1);
+  answer = "Concept:INVENTED";
+  const invalid = await askGraphRag(query, { question });
+  equal(invalid.telemetry.entityResolution.method, "ambiguous");
+  equal(invalid.telemetry.entityResolution.entities.length, 0);
+  equal(invalid.citations.length, 0);
+  answer = null;
+  const abstention = await askGraphRag(query, { question });
+  equal(abstention.telemetry.entityResolution.method, "ambiguous");
+  equal(abstention.citations.length, 0);
+  const clear = await askGraphRag(query, { question: "Mata kuliah untuk Databse Archtects?" });
+  equal(clear.telemetry.entityResolution.method, "fuzzy");
+  equal(calls, 3, "a confident typo match should not trigger an additional LLM call");
 });

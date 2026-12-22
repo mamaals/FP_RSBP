@@ -316,3 +316,49 @@ test("getRagStatus reports index readiness, counts, and default local providers"
   }
 });
 
+
+// This fixture tests traversal and evidence filtering, not the live curriculum.
+test("both Data Science and Data Scienctics traverse the same grounded role and produce equivalent R3 citations", async () => {
+  const roleDs = makeEntity("Role", "15-2051.00", "Data Scientists");
+  const task = makeEntity("TechnicalTask", "T221", "Statistical Modeling");
+  const concept = makeEntity("Concept", "C028", "Regression");
+  const course = makeEntity("Course", "EF234406", "Machine Learning");
+  const performs: Relation = { key: "P", from: roleDs.key, to: task.key, type: "PERFORMS", properties: {} };
+  const uses: Relation = { key: "U", from: task.key, to: concept.key, type: "USES", properties: verifiedUsesProps };
+  const covers: Relation = { key: "C", from: course.key, to: concept.key, type: "COVERS", properties: verifiedCoversProps };
+  const unreviewed: Relation = { key: "C2", from: courseGraphics.key, to: concept.key, type: "COVERS", properties: unreviewedCoversProps };
+  const roots: string[] = [];
+  const searches: unknown[] = [];
+  const query: RagQuery = async (cypher, params) => {
+    if (cypher === ragQueries.entityNames) return [roleDs, roleDb, task, concept, course].map(e => record(nodeRow(e)));
+    if (cypher === ragQueries.indexStatus) return [{ get: (key: string) => ({ name: "indusseer_entity_ft", type: "FULLTEXT", state: "ONLINE" })[key as "name" | "type" | "state"] }];
+    if (cypher === ragQueries.fulltextSearch) { searches.push(params?.luceneQuery); return [record({ ...nodeRow(roleDb), score: 9 })]; }
+    if (cypher === ragQueries.allEntities) return [roleDs, roleDb, task, concept, course].map(e => record(nodeRow(e)));
+    if (cypher === scope.root) {
+      roots.push(String(params?.key));
+      return params?.key === roleDs.key ? [record(nodeRow(roleDs))] : [];
+    }
+    if (cypher === scope.performs) return [pathRow({ nodes: [roleDs, task], edges: [performs] })];
+    if (cypher === scope.roleWork) return [pathRow({ nodes: [roleDs, task, concept], edges: [performs, uses] })];
+    if (cypher === scope.coversByConcept) return [
+      pathRow({ nodes: [course, concept], edges: [covers] }),
+      pathRow({ nodes: [courseGraphics, concept], edges: [unreviewed] }),
+    ];
+    return [];
+  };
+  const standard = await askGraphRag(query, { question: "Mata kuliah apa yang paling relevan untuk Data Science?" });
+  const typo = await askGraphRag(query, { question: "Mata kuliah apa yang paling relevan untuk Data Scienctics?" });
+  equal(standard.telemetry.entityResolution.method, "alias");
+  equal(typo.telemetry.entityResolution.method, "fuzzy");
+  equal(standard.telemetry.entityResolution.search, "Data Scientists");
+  equal(typo.telemetry.entityResolution.search, "Data Scientists");
+  equal(standard.recommendedRoot?.key, roleDs.key);
+  equal(typo.recommendedRoot?.key, roleDs.key);
+  equal(roots.join(","), [roleDs.key, roleDs.key].join(","));
+  equal(standard.citations.length, 1);
+  equal(typo.citations.length, 1);
+  equal(standard.citations[0].id, typo.citations[0].id);
+  ok(typo.citations[0].rules.includes("R3"));
+  ok(typo.presentation.summary.includes("Data Scientists"));
+  equal(searches[0], searches[1]);
+});

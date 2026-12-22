@@ -22,6 +22,12 @@ export type RagCitation = {
 };
 
 export type RagTelemetry = {
+  entityResolution: {
+    method: "exact" | "alias" | "fuzzy" | "model" | "context" | "retrieval" | "ambiguous" | "unresolved";
+    search: string;
+    entities: Pick<Entity, "key" | "name" | "kind">[];
+    alternatives: Pick<Entity, "key" | "name" | "kind">[];
+  };
   vectorHits: number;
   fulltextHits: number;
   fusedAnchors: number;

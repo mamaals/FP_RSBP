@@ -382,6 +382,20 @@ export function RagPanel({
                 </small>
               </summary>
               <dl className="rag-telemetry-grid">
+                {response.telemetry.entityResolution && <>
+                  <div>
+                    <dt>Entity resolution</dt>
+                    <dd>{response.telemetry.entityResolution.method}</dd>
+                  </div>
+                  <div>
+                    <dt>Search query</dt>
+                    <dd>{response.telemetry.entityResolution.search || "None"}</dd>
+                  </div>
+                  <div>
+                    <dt>Resolved subject</dt>
+                    <dd>{response.telemetry.entityResolution.entities.map(entity => entity.name).join(", ") || "None"}</dd>
+                  </div>
+                </>}
                 <div>
                   <dt>Vector hits</dt>
                   <dd>{response.telemetry.vectorHits}</dd>
