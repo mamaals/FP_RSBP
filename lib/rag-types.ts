@@ -1,3 +1,4 @@
+import type { RagIntent } from "./rag-intent.ts";
 import type { Entity, InputKind, Mode, Proof, Rule } from "./model.ts";
 
 export type RagProviderName = "gemini" | "openai" | "ollama" | "local";
@@ -33,10 +34,17 @@ export type RagTelemetry = {
   fallbackReason?: string;
 };
 
+export type RagPresentation = {
+  summary: string;
+  sections: { heading: string; items: { citationId: string; title: string; explanation: string }[] }[];
+  note?: string;
+};
+
 export type RagRequest = {
   question: string;
   mode?: Mode;
   focusKey?: string;
+  contextKey?: string;
 };
 
 export type RagResponse = {
@@ -44,6 +52,8 @@ export type RagResponse = {
   language: "id" | "en";
   mode: Mode;
   answer: string;
+  intent: RagIntent;
+  presentation: RagPresentation;
   anchors: RagAnchor[];
   citations: RagCitation[];
   recommendedRoot?: { key: string; kind: InputKind; name: string };
@@ -59,3 +69,4 @@ export type RagStatus = {
   synthesizerProvider: RagProviderName;
   synthesizerModel: string;
 };
+

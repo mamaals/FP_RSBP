@@ -58,8 +58,16 @@ export async function POST(request: Request) {
     focusKey = record.focusKey;
   }
 
+  let contextKey: string | undefined;
+  if (record.contextKey !== undefined && record.contextKey !== null) {
+    if (typeof record.contextKey !== "string" || !entityKeyPattern.test(record.contextKey)) {
+      return Response.json({ error: "Invalid contextKey parameter." }, { status: 400 });
+    }
+    contextKey = record.contextKey;
+  }
+
   try {
-    const result = await readGraph((query) => askGraphRag(query, { question, mode, focusKey }));
+    const result = await askGraphRag((cypher, params) => readGraph(query => query(cypher, params)), { question, mode, focusKey, contextKey });
     return Response.json(result);
   } catch (error) {
     console.error("IndusSeer GraphRAG query failed", error instanceof Error ? error.name : "UnknownError");
@@ -69,3 +77,4 @@ export async function POST(request: Request) {
     );
   }
 }
+

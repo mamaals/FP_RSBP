@@ -43,7 +43,17 @@ IndusSeer implements Hybrid GraphRAG directly inside Neo4j using native Vector I
 
 2. By default (`RAG_PROVIDER=local` or when no external API key is set), indexing uses deterministic 256-dimensional bilingual (Indonesian and English) embeddings and grounded synthesis directly from verified Neo4j proof paths (Rules R1 to R3).
 3. To enable LLM synthesis and neural embeddings, configure `.env.local` using `.env.example` with one of `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OLLAMA_BASE_URL`, then re-run `npm run rag:index`.
-4. Query `/api/rag` (`GET` for index status, `POST` with `{ question, mode, focusKey }`) or open **Ask GraphRAG** inside `/explore`. Every citation highlights its exact verified proof chain on the interactive Cytoscape graph.
+4. Query `/api/rag` (`GET` for index status, `POST` with `{ question, mode, focusKey?, contextKey? }`) or open **Ask GraphRAG** inside `/explore`. Every citation can highlight its exact graph path; exploratory mode may include unreviewed mappings.
+
+### Refined answer pipeline
+
+- **Understand:** `lib/rag-intent.ts` identifies the requested entity type (courses, concepts, roles, tasks, project guidance or overview) using Indonesian/English heuristics and prioritizes exact entity names.
+- **Retrieve + reason:** hybrid indexes and the existing rule engine produce evidence-filtered paths. A query without a meaningful keyword or named-entity match can abstain rather than fabricate unrelated results. The selected graph node is optional, and a follow-up can reuse the last grounded root.
+- **Rank:** select the requested kinds, prefer shorter paths and supported findings, deduplicate results and cap the response. This is a heuristic graph relevance order, not a measured industry-priority ranking.
+- **Present:** `lib/rag-answer.ts` returns typed sections with a short summary, explanations, citation IDs and caveats. External LLMs rewrite explanations only; unknown or missing citation IDs trigger a deterministic fallback. The UI uses semantic headings, lists and graph links rather than raw Markdown. Citation validation does not guarantee the factual accuracy of generated prose; inspect the displayed proof and evidence.
+- **Embedding safety:** new node embeddings include provider/model provenance. Run `npm run rag:index` once after upgrading or changing providers; older or incompatible indexes are not used for vector similarity. Indexing aborts before writes if a provider fails during embedding. Full-text and compatible local graph scan remain available.
+
+Memory within the current drawer carries the last successful root only, not a full conversation transcript. Project guidance is limited to the available roles, tasks, concepts and courses.
 
 ## Demo
 
@@ -104,3 +114,4 @@ Before promoting the deployment, verify that `/api/knowledge?action=catalog` ret
 ## Verification in this workspace
 
 See the [Anti-Slop Delivery Gate](ANTI-SLOP-DELIVERY-GATE.md) for the rendered browser checks, embedded Neo4j verification, and deployment blockers.
+

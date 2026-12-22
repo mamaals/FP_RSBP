@@ -88,7 +88,7 @@ async function main() {
       return;
     }
 
-    const embeddedRows: Array<{ key: string; text: string; embedding: number[] }> = [];
+    const embeddedRows: Array<{ key: string; text: string; embedding: number[]; provider: string; model: string }> = [];
     let dimensions = 256;
     const embedBatchSize = 16;
 
@@ -97,12 +97,16 @@ async function main() {
       const results = await Promise.all(
         batch.map(async (item) => {
           const result = await embedText(item.text);
-          return { key: item.key, text: item.text, embedding: result.vector, dimensions: result.dimensions };
+          if (result.provider !== providers.embeddingProvider || result.model !== providers.embeddingModel) {
+            throw new Error("Embedding provider failed or changed. No embeddings written; fix provider or explicitly select local and rerun.");
+          }
+          return { key: item.key, text: item.text, embedding: result.vector, dimensions: result.dimensions, provider: result.provider, model: result.model };
         }),
       );
       for (const row of results) {
+        if (embeddedRows.length && row.dimensions !== dimensions) throw new Error("Inconsistent embedding dimensions.");
         dimensions = row.dimensions;
-        embeddedRows.push({ key: row.key, text: row.text, embedding: row.embedding });
+        embeddedRows.push({ key: row.key, text: row.text, embedding: row.embedding, provider: row.provider, model: row.model });
       }
       if ((i + embedBatchSize) % 80 === 0 || i + embedBatchSize >= inputs.length) {
         console.log(`[rag:index] Embedded ${Math.min(i + embedBatchSize, inputs.length)}/${inputs.length} nodes (dims=${dimensions}).`);
@@ -150,3 +154,4 @@ async function main() {
 }
 
 await main();
+
